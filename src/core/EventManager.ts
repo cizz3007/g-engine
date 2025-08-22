@@ -106,7 +106,10 @@ export class EventManager {
    * @param type 이벤트 타입
    * @param listener 제거할 리스너
    */
-  public removeEventListener(type: EventType, listener: IEventListener): boolean {
+  public removeEventListener(
+    type: EventType,
+    listener: IEventListener
+  ): boolean {
     const typeListeners = this.listeners.get(type);
     if (typeListeners) {
       const index = typeListeners.indexOf(listener);

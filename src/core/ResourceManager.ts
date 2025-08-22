@@ -54,7 +54,10 @@ export class ResourceManager {
   /**
    * 리소스 로드
    */
-  public async loadResource(path: string, type?: string): Promise<Resource | null> {
+  public async loadResource(
+    path: string,
+    type?: string
+  ): Promise<Resource | null> {
     // 이미 로드된 리소스인지 확인
     if (this.loadedResources.has(path)) {
       return this.resources.get(path) || null;
@@ -101,7 +104,10 @@ export class ResourceManager {
   /**
    * 내부 리소스 로드
    */
-  private async loadResourceInternal(path: string, type: string): Promise<Resource> {
+  private async loadResourceInternal(
+    path: string,
+    type: string
+  ): Promise<Resource> {
     const resourceType = this.resourceTypes.get(type)!;
     const data = await resourceType.loader(path);
 
@@ -364,7 +370,10 @@ export class ResourceManager {
       },
       resourceTypes: Array.from(this.resourceTypes.keys()),
       pools: Object.fromEntries(
-        Array.from(this.resourcePools.entries()).map(([type, pool]) => [type, pool.length])
+        Array.from(this.resourcePools.entries()).map(([type, pool]) => [
+          type,
+          pool.length,
+        ])
       ),
     };
   }

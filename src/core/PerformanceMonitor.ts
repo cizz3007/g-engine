@@ -14,7 +14,10 @@ export class PerformanceMonitor {
 
   // 메모리 사용량
   private memoryUsage: NodeJS.MemoryUsage | null = null;
-  private memoryHistory: Array<{ timestamp: number; usage: NodeJS.MemoryUsage }> = [];
+  private memoryHistory: Array<{
+    timestamp: number;
+    usage: NodeJS.MemoryUsage;
+  }> = [];
   private maxMemoryHistory: number = 300; // 5분간의 기록 (60fps * 5분)
 
   // CPU 사용률 추정
@@ -158,9 +161,12 @@ export class PerformanceMonitor {
 
     // 메모리 사용량 경고
     if (this.memoryUsage) {
-      const memoryUsageRatio = this.memoryUsage.heapUsed / this.memoryUsage.heapTotal;
+      const memoryUsageRatio =
+        this.memoryUsage.heapUsed / this.memoryUsage.heapTotal;
       if (memoryUsageRatio > this.memoryWarningThreshold) {
-        warnings.push(`High memory usage: ${(memoryUsageRatio * 100).toFixed(1)}%`);
+        warnings.push(
+          `High memory usage: ${(memoryUsageRatio * 100).toFixed(1)}%`
+        );
       }
     }
 
@@ -247,7 +253,8 @@ export class PerformanceMonitor {
     const warnings: string[] = [];
 
     if (this.memoryUsage) {
-      const memoryUsageRatio = this.memoryUsage.heapUsed / this.memoryUsage.heapTotal;
+      const memoryUsageRatio =
+        this.memoryUsage.heapUsed / this.memoryUsage.heapTotal;
       if (memoryUsageRatio > this.memoryWarningThreshold) {
         warnings.push('high_memory');
       }
@@ -268,7 +275,10 @@ export class PerformanceMonitor {
   /**
    * 메모리 히스토리 반환
    */
-  public getMemoryHistory(): Array<{ timestamp: number; usage: NodeJS.MemoryUsage }> {
+  public getMemoryHistory(): Array<{
+    timestamp: number;
+    usage: NodeJS.MemoryUsage;
+  }> {
     return [...this.memoryHistory];
   }
 

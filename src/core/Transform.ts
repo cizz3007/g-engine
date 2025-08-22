@@ -91,12 +91,19 @@ export class Transform extends Component {
   private updateWorldMatrix(): void {
     if (this.parent) {
       // 부모가 있는 경우 부모의 월드 행렬과 곱하기
-      this.multiplyMatrices(this.parent.worldMatrix, this.localMatrix, this.worldMatrix);
+      this.multiplyMatrices(
+        this.parent.worldMatrix,
+        this.localMatrix,
+        this.worldMatrix
+      );
 
       // 월드 변환 추출 (안전한 배열 접근)
       this.worldPosition.x = this.worldMatrix[6] || 0;
       this.worldPosition.y = this.worldMatrix[7] || 0;
-      this.worldRotation = Math.atan2(this.worldMatrix[1] || 0, this.worldMatrix[0] || 1);
+      this.worldRotation = Math.atan2(
+        this.worldMatrix[1] || 0,
+        this.worldMatrix[0] || 1
+      );
       this.worldScale.x = Math.sqrt(
         (this.worldMatrix[0] || 0) * (this.worldMatrix[0] || 0) +
           (this.worldMatrix[1] || 0) * (this.worldMatrix[1] || 0)
@@ -118,15 +125,42 @@ export class Transform extends Component {
    * 행렬 곱셈 (3x3)
    */
   private multiplyMatrices(a: number[], b: number[], result: number[]): void {
-    result[0] = (a[0] || 0) * (b[0] || 0) + (a[1] || 0) * (b[3] || 0) + (a[2] || 0) * (b[6] || 0);
-    result[1] = (a[0] || 0) * (b[1] || 0) + (a[1] || 0) * (b[4] || 0) + (a[2] || 0) * (b[7] || 0);
-    result[2] = (a[0] || 0) * (b[2] || 0) + (a[1] || 0) * (b[5] || 0) + (a[2] || 0) * (b[8] || 0);
-    result[3] = (a[3] || 0) * (b[0] || 0) + (a[4] || 0) * (b[3] || 0) + (a[5] || 0) * (b[6] || 0);
-    result[4] = (a[3] || 0) * (b[1] || 0) + (a[4] || 0) * (b[4] || 0) + (a[5] || 0) * (b[7] || 0);
-    result[5] = (a[3] || 0) * (b[2] || 0) + (a[4] || 0) * (b[5] || 0) + (a[5] || 0) * (b[8] || 0);
-    result[6] = (a[6] || 0) * (b[0] || 0) + (a[7] || 0) * (b[3] || 0) + (a[8] || 0) * (b[6] || 0);
-    result[7] = (a[6] || 0) * (b[1] || 0) + (a[7] || 0) * (b[4] || 0) + (a[8] || 0) * (b[7] || 0);
-    result[8] = (a[6] || 0) * (b[2] || 0) + (a[7] || 0) * (b[5] || 0) + (a[8] || 0) * (b[8] || 0);
+    result[0] =
+      (a[0] || 0) * (b[0] || 0) +
+      (a[1] || 0) * (b[3] || 0) +
+      (a[2] || 0) * (b[6] || 0);
+    result[1] =
+      (a[0] || 0) * (b[1] || 0) +
+      (a[1] || 0) * (b[4] || 0) +
+      (a[2] || 0) * (b[7] || 0);
+    result[2] =
+      (a[0] || 0) * (b[2] || 0) +
+      (a[1] || 0) * (b[5] || 0) +
+      (a[2] || 0) * (b[8] || 0);
+    result[3] =
+      (a[3] || 0) * (b[0] || 0) +
+      (a[4] || 0) * (b[3] || 0) +
+      (a[5] || 0) * (b[6] || 0);
+    result[4] =
+      (a[3] || 0) * (b[1] || 0) +
+      (a[4] || 0) * (b[4] || 0) +
+      (a[5] || 0) * (b[7] || 0);
+    result[5] =
+      (a[3] || 0) * (b[2] || 0) +
+      (a[4] || 0) * (b[5] || 0) +
+      (a[5] || 0) * (b[8] || 0);
+    result[6] =
+      (a[6] || 0) * (b[0] || 0) +
+      (a[7] || 0) * (b[3] || 0) +
+      (a[8] || 0) * (b[6] || 0);
+    result[7] =
+      (a[6] || 0) * (b[1] || 0) +
+      (a[7] || 0) * (b[4] || 0) +
+      (a[8] || 0) * (b[7] || 0);
+    result[8] =
+      (a[6] || 0) * (b[2] || 0) +
+      (a[7] || 0) * (b[5] || 0) +
+      (a[8] || 0) * (b[8] || 0);
   }
 
   // 위치 관련 메서드들
@@ -341,8 +375,12 @@ export class Transform extends Component {
     }
 
     const result = new Vector2();
-    result.x = (this.worldMatrix[0] || 0) * direction.x + (this.worldMatrix[3] || 0) * direction.y;
-    result.y = (this.worldMatrix[1] || 0) * direction.x + (this.worldMatrix[4] || 0) * direction.y;
+    result.x =
+      (this.worldMatrix[0] || 0) * direction.x +
+      (this.worldMatrix[3] || 0) * direction.y;
+    result.y =
+      (this.worldMatrix[1] || 0) * direction.x +
+      (this.worldMatrix[4] || 0) * direction.y;
 
     return result.normalize();
   }

@@ -147,7 +147,8 @@ export class Renderer {
       this.context.globalAlpha = alpha;
 
       // 블렌드 모드 설정
-      this.context.globalCompositeOperation = blendMode as GlobalCompositeOperation;
+      this.context.globalCompositeOperation =
+        blendMode as GlobalCompositeOperation;
 
       // 스프라이트 그리기
       this.context.drawImage(image, -width / 2, -height / 2, width, height);
@@ -167,11 +168,21 @@ export class Renderer {
   /**
    * 텍스트 렌더링
    */
-  public drawText(text: string, x: number, y: number, options: DrawTextOptions = {}): void {
+  public drawText(
+    text: string,
+    x: number,
+    y: number,
+    options: DrawTextOptions = {}
+  ): void {
     if (!this.isInitialized || !this.context) return;
 
     try {
-      const { font = '16px Arial', color = '#ffffff', alignment = 'left', maxWidth } = options;
+      const {
+        font = '16px Arial',
+        color = '#ffffff',
+        alignment = 'left',
+        maxWidth,
+      } = options;
 
       // 컨텍스트 상태 저장
       this.context.save();
@@ -212,7 +223,13 @@ export class Renderer {
     if (!this.isInitialized || !this.context) return;
 
     try {
-      const { fillColor, strokeColor, strokeWidth = 1, rotation = 0, alpha = 1 } = options;
+      const {
+        fillColor,
+        strokeColor,
+        strokeWidth = 1,
+        rotation = 0,
+        alpha = 1,
+      } = options;
 
       // 컨텍스트 상태 저장
       this.context.save();
@@ -251,7 +268,12 @@ export class Renderer {
   /**
    * 원 렌더링
    */
-  public drawCircle(x: number, y: number, radius: number, options: DrawShapeOptions = {}): void {
+  public drawCircle(
+    x: number,
+    y: number,
+    radius: number,
+    options: DrawShapeOptions = {}
+  ): void {
     if (!this.isInitialized || !this.context) return;
 
     try {

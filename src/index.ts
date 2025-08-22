@@ -24,10 +24,14 @@ export function createSimpleGame() {
     console.log('📊 성능 통계:', stats);
 
     // 최적화 제안 출력
-    const suggestions = engine.getPerformanceMonitor().getOptimizationSuggestions();
+    const suggestions = engine
+      .getPerformanceMonitor()
+      .getOptimizationSuggestions();
     if (suggestions.length > 0) {
       console.log('💡 최적화 제안:');
-      suggestions.forEach((suggestion: string) => console.log(`  - ${suggestion}`));
+      suggestions.forEach((suggestion: string) =>
+        console.log(`  - ${suggestion}`)
+      );
     }
 
     // 엔진 정지

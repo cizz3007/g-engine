@@ -119,7 +119,8 @@ export class AudioManager {
       source.loop = options.loop || false;
 
       // 볼륨 설정
-      const volume = this.masterVolume * this.soundVolume * (options.volume || 1.0);
+      const volume =
+        this.masterVolume * this.soundVolume * (options.volume || 1.0);
       gainNode.gain.value = this.isMuted ? 0 : volume;
 
       // 연결
@@ -165,7 +166,8 @@ export class AudioManager {
       source.loop = options.loop !== false; // 음악은 기본적으로 루프
 
       // 볼륨 설정
-      const volume = this.masterVolume * this.musicVolume * (options.volume || 1.0);
+      const volume =
+        this.masterVolume * this.musicVolume * (options.volume || 1.0);
       gainNode.gain.value = this.isMuted ? 0 : volume;
 
       // 페이드 인 효과

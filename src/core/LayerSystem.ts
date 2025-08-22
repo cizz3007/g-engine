@@ -1,4 +1,9 @@
-import { EventManager, EventType, IEvent, IEventListener } from './EventManager';
+import {
+  EventManager,
+  EventType,
+  IEvent,
+  IEventListener,
+} from './EventManager';
 import { GameObject } from './GameObject';
 import { Vector2 } from '../math/Vector2';
 
@@ -53,7 +58,12 @@ export class Layer implements IEventListener {
   private _parentLayer: Layer | null;
   private _eventManager: EventManager;
 
-  constructor(id: string, name: string, type: LayerType = LayerType.OBJECT, priority: number = 0) {
+  constructor(
+    id: string,
+    name: string,
+    type: LayerType = LayerType.OBJECT,
+    priority: number = 0
+  ) {
     this._id = id;
     this._name = name;
     this._type = type;
@@ -209,7 +219,9 @@ export class Layer implements IEventListener {
     if (!this._isActive) return;
 
     // 자식 레이어들을 우선순위 순으로 정렬하여 업데이트
-    const sortedChildLayers = Array.from(this._childLayers).sort((a, b) => a.priority - b.priority);
+    const sortedChildLayers = Array.from(this._childLayers).sort(
+      (a, b) => a.priority - b.priority
+    );
 
     for (const childLayer of sortedChildLayers) {
       childLayer.update(deltaTime);
@@ -237,7 +249,9 @@ export class Layer implements IEventListener {
     context.rotate(this._rotation);
 
     // 자식 레이어들을 우선순위 순으로 정렬하여 렌더링
-    const sortedChildLayers = Array.from(this._childLayers).sort((a, b) => a.priority - b.priority);
+    const sortedChildLayers = Array.from(this._childLayers).sort(
+      (a, b) => a.priority - b.priority
+    );
 
     for (const childLayer of sortedChildLayers) {
       childLayer.render(context);
@@ -278,7 +292,12 @@ export class Layer implements IEventListener {
    * 레이어를 복제합니다
    */
   public clone(): Layer {
-    const clonedLayer = new Layer(this._id, this._name, this._type, this._priority);
+    const clonedLayer = new Layer(
+      this._id,
+      this._name,
+      this._type,
+      this._priority
+    );
     clonedLayer._isVisible = this._isVisible;
     clonedLayer._isActive = this._isActive;
     clonedLayer._opacity = this._opacity;
@@ -401,7 +420,12 @@ export class LayerSystem implements IEventListener {
     ];
 
     for (const config of defaultLayerConfigs) {
-      const layer = new Layer(`default_${config.type}`, config.name, config.type, config.priority);
+      const layer = new Layer(
+        `default_${config.type}`,
+        config.name,
+        config.type,
+        config.priority
+      );
       this._defaultLayers.set(config.type, layer);
       this.addLayer(layer);
     }
@@ -476,7 +500,9 @@ export class LayerSystem implements IEventListener {
    * 레이어 순서를 업데이트합니다
    */
   private _updateLayerOrder(): void {
-    this._layerOrder = Array.from(this._layers.values()).sort((a, b) => a.priority - b.priority);
+    this._layerOrder = Array.from(this._layers.values()).sort(
+      (a, b) => a.priority - b.priority
+    );
   }
 
   /**

@@ -149,12 +149,16 @@ export function createSimpleGame() {
     const stats = engine.getPerformanceStats();
     console.log('📊 성능 통계:', {
       FPS: stats.fps.current,
-      '메모리 사용량 (MB)': stats.memory ? Math.round(stats.memory.heapUsed / 1024 / 1024) : 'N/A',
+      '메모리 사용량 (MB)': stats.memory
+        ? Math.round(stats.memory.heapUsed / 1024 / 1024)
+        : 'N/A',
       'CPU 사용률 (%)': stats.cpu.percentage,
     });
 
     // 최적화 제안 확인
-    const suggestions = engine.getPerformanceMonitor().getOptimizationSuggestions();
+    const suggestions = engine
+      .getPerformanceMonitor()
+      .getOptimizationSuggestions();
     if (suggestions.length > 0) {
       console.log('💡 최적화 제안:');
       suggestions.forEach(suggestion => console.log(`  - ${suggestion}`));

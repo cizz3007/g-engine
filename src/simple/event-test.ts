@@ -46,7 +46,9 @@ class TestGameObject {
   }
 
   private onStep(): void {
-    console.log(`🔄 ${this.name}: STEP 이벤트 수신! (프레임: ${this.eventCount})`);
+    console.log(
+      `🔄 ${this.name}: STEP 이벤트 수신! (프레임: ${this.eventCount})`
+    );
     this.eventCount++;
   }
 

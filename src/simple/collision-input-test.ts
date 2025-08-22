@@ -3,7 +3,12 @@ import { CollisionShape, AABB, Circle } from '../physics/CollisionShape';
 import { SpatialHashGrid } from '../physics/SpatialHashGrid';
 import { CollisionManager } from '../physics/CollisionManager';
 import { InputManager, KeyCode, MouseButton } from '../input/InputManager';
-import { EventManager, EventType, IEvent, IEventListener } from '../core/EventManager';
+import {
+  EventManager,
+  EventType,
+  IEvent,
+  IEventListener,
+} from '../core/EventManager';
 
 /**
  * 테스트용 게임 객체
@@ -24,13 +29,20 @@ class TestGameObject implements IEventListener {
   }
 
   onEvent(event: IEvent): void {
-    if (event.type === EventType.COLLISION && event.target === this.collisionShape) {
+    if (
+      event.type === EventType.COLLISION &&
+      event.target === this.collisionShape
+    ) {
       const collisionData = event.data as any;
       console.log(`💥 ${this.name}이(가) 충돌했습니다!`);
-      console.log(`   충돌 깊이: ${collisionData.collisionInfo.penetrationDepth.toFixed(2)}`);
+      console.log(
+        `   충돌 깊이: ${collisionData.collisionInfo.penetrationDepth.toFixed(2)}`
+      );
     } else if (event.type === EventType.KEY_PRESSED) {
       const keyData = event.data as any;
-      console.log(`⌨️  ${this.name}이(가) 키 입력을 받았습니다: ${keyData.keyCode}`);
+      console.log(
+        `⌨️  ${this.name}이(가) 키 입력을 받았습니다: ${keyData.keyCode}`
+      );
     } else if (event.type === EventType.MOUSE_PRESSED) {
       const mouseData = event.data as any;
       console.log(
@@ -41,7 +53,9 @@ class TestGameObject implements IEventListener {
 
   update(): void {
     // 속도에 따라 위치 업데이트
-    this.collisionShape.updatePosition(Vector2.add(this.collisionShape.position, this.velocity));
+    this.collisionShape.updatePosition(
+      Vector2.add(this.collisionShape.position, this.velocity)
+    );
   }
 }
 
@@ -60,7 +74,9 @@ function testCollisionSystem(): void {
   const circle2 = new Circle(new Vector2(18, 0), 5);
 
   console.log(`   박스1과 박스2 충돌: ${box1.intersects(box2) ? '✅' : '❌'}`);
-  console.log(`   원1과 원2 충돌: ${circle1.intersects(circle2) ? '✅' : '❌'}`);
+  console.log(
+    `   원1과 원2 충돌: ${circle1.intersects(circle2) ? '✅' : '❌'}`
+  );
   console.log(
     `   박스1과 원1 충돌: ${box1.intersects(circle1) ? '❌' : '✅'} (충돌하지 않아야 함)`
   );
@@ -110,7 +126,10 @@ function testCollisionSystem(): void {
   const collisionManager = CollisionManager.getInstance();
 
   // 테스트 객체들 생성
-  const player = new TestGameObject('플레이어', new AABB(new Vector2(0, 0), 16, 16));
+  const player = new TestGameObject(
+    '플레이어',
+    new AABB(new Vector2(0, 0), 16, 16)
+  );
   const enemy = new TestGameObject('적', new Circle(new Vector2(10, 0), 8));
   const wall = new TestGameObject('벽', new AABB(new Vector2(50, 0), 10, 100));
 
@@ -154,16 +173,28 @@ function testInputSystem(): void {
 
   // 1. 기본 입력 상태 테스트
   console.log('⌨️  1. 기본 키보드 상태 테스트');
-  console.log(`   W키 상태: ${inputManager.isKeyDown(KeyCode.W) ? 'DOWN' : 'UP'}`);
-  console.log(`   A키 상태: ${inputManager.isKeyDown(KeyCode.A) ? 'DOWN' : 'UP'}`);
-  console.log(`   S키 상태: ${inputManager.isKeyDown(KeyCode.S) ? 'DOWN' : 'UP'}`);
-  console.log(`   D키 상태: ${inputManager.isKeyDown(KeyCode.D) ? 'DOWN' : 'UP'}`);
+  console.log(
+    `   W키 상태: ${inputManager.isKeyDown(KeyCode.W) ? 'DOWN' : 'UP'}`
+  );
+  console.log(
+    `   A키 상태: ${inputManager.isKeyDown(KeyCode.A) ? 'DOWN' : 'UP'}`
+  );
+  console.log(
+    `   S키 상태: ${inputManager.isKeyDown(KeyCode.S) ? 'DOWN' : 'UP'}`
+  );
+  console.log(
+    `   D키 상태: ${inputManager.isKeyDown(KeyCode.D) ? 'DOWN' : 'UP'}`
+  );
 
   console.log('\n🖱️  2. 마우스 상태 테스트');
   const mousePos = inputManager.getMousePosition();
   const mouseDelta = inputManager.getMouseDelta();
-  console.log(`   마우스 위치: (${mousePos.x.toFixed(1)}, ${mousePos.y.toFixed(1)})`);
-  console.log(`   마우스 델타: (${mouseDelta.x.toFixed(1)}, ${mouseDelta.y.toFixed(1)})`);
+  console.log(
+    `   마우스 위치: (${mousePos.x.toFixed(1)}, ${mousePos.y.toFixed(1)})`
+  );
+  console.log(
+    `   마우스 델타: (${mouseDelta.x.toFixed(1)}, ${mouseDelta.y.toFixed(1)})`
+  );
   console.log(
     `   좌클릭 상태: ${inputManager.isMouseButtonDown(MouseButton.LEFT) ? 'DOWN' : 'UP'}`
   );
@@ -214,7 +245,9 @@ function testInputSystem(): void {
   inputManager.setActiveContext('game');
 
   console.log('   게임 컨텍스트 생성 및 바인딩 설정 완료');
-  console.log(`   move_up 액션: ${inputManager.isActionDown('move_up') ? 'ACTIVE' : 'INACTIVE'}`);
+  console.log(
+    `   move_up 액션: ${inputManager.isActionDown('move_up') ? 'ACTIVE' : 'INACTIVE'}`
+  );
   console.log(
     `   move_down 액션: ${inputManager.isActionDown('move_down') ? 'ACTIVE' : 'INACTIVE'}`
   );
@@ -224,8 +257,12 @@ function testInputSystem(): void {
   console.log(
     `   move_right 액션: ${inputManager.isActionDown('move_right') ? 'ACTIVE' : 'INACTIVE'}`
   );
-  console.log(`   attack 액션: ${inputManager.isActionDown('attack') ? 'ACTIVE' : 'INACTIVE'}`);
-  console.log(`   interact 액션: ${inputManager.isActionDown('interact') ? 'ACTIVE' : 'INACTIVE'}`);
+  console.log(
+    `   attack 액션: ${inputManager.isActionDown('attack') ? 'ACTIVE' : 'INACTIVE'}`
+  );
+  console.log(
+    `   interact 액션: ${inputManager.isActionDown('interact') ? 'ACTIVE' : 'INACTIVE'}`
+  );
 
   // 3. 터치 상태 테스트 (시뮬레이션)
   console.log('\n👆 4. 터치 상태 테스트');
@@ -272,7 +309,10 @@ function testIntegratedSimulation(): void {
   const inputManager = InputManager.getInstance();
 
   // 게임 객체들 생성
-  const player = new TestGameObject('플레이어', new AABB(new Vector2(50, 50), 20, 20));
+  const player = new TestGameObject(
+    '플레이어',
+    new AABB(new Vector2(50, 50), 20, 20)
+  );
   const enemies: TestGameObject[] = [
     new TestGameObject('적1', new Circle(new Vector2(100, 50), 10)),
     new TestGameObject('적2', new Circle(new Vector2(150, 50), 10)),
@@ -303,8 +343,14 @@ function testIntegratedSimulation(): void {
     for (let i = 0; i < enemies.length; i++) {
       const enemy = enemies[i];
       if (enemy) {
-        const randomOffset = new Vector2((Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2);
-        const enemyNewPos = Vector2.add(enemy.collisionShape.position, randomOffset);
+        const randomOffset = new Vector2(
+          (Math.random() - 0.5) * 2,
+          (Math.random() - 0.5) * 2
+        );
+        const enemyNewPos = Vector2.add(
+          enemy.collisionShape.position,
+          randomOffset
+        );
         enemy.collisionShape.updatePosition(enemyNewPos);
         collisionManager.updateShape(enemy.collisionShape);
       }
@@ -327,8 +373,12 @@ function testIntegratedSimulation(): void {
       const collisionStats = collisionManager.getStats();
       const inputStats = inputManager.getStats();
       console.log(`     충돌 검사: ${collisionStats.actualCollisions}회`);
-      console.log(`     평균 충돌 업데이트: ${collisionStats.averageUpdateTime.toFixed(3)}ms`);
-      console.log(`     평균 입력 업데이트: ${inputStats.averageUpdateTime.toFixed(3)}ms`);
+      console.log(
+        `     평균 충돌 업데이트: ${collisionStats.averageUpdateTime.toFixed(3)}ms`
+      );
+      console.log(
+        `     평균 입력 업데이트: ${inputStats.averageUpdateTime.toFixed(3)}ms`
+      );
     }
 
     console.log('');
@@ -344,11 +394,15 @@ function testIntegratedSimulation(): void {
   console.log(`     총 충돌 수: ${finalCollisionStats.actualCollisions}`);
   console.log(`     광역 검사: ${finalCollisionStats.broadPhaseChecks}회`);
   console.log(`     정밀 검사: ${finalCollisionStats.narrowPhaseChecks}회`);
-  console.log(`     평균 업데이트 시간: ${finalCollisionStats.averageUpdateTime.toFixed(3)}ms`);
+  console.log(
+    `     평균 업데이트 시간: ${finalCollisionStats.averageUpdateTime.toFixed(3)}ms`
+  );
 
   console.log('   입력 시스템:');
   console.log(`     총 업데이트: ${finalInputStats.updateCount}회`);
-  console.log(`     평균 업데이트 시간: ${finalInputStats.averageUpdateTime.toFixed(3)}ms`);
+  console.log(
+    `     평균 업데이트 시간: ${finalInputStats.averageUpdateTime.toFixed(3)}ms`
+  );
   console.log(`     활성 액션 수: ${finalInputStats.totalActions}`);
 
   console.log('\n✅ 통합 시뮬레이션 테스트 완료!\n');
@@ -370,7 +424,9 @@ function main(): void {
     testIntegratedSimulation();
 
     console.log('🎉 모든 테스트가 성공적으로 완료되었습니다!');
-    console.log('💡 실제 브라우저 환경에서는 실시간 키보드/마우스 입력이 감지됩니다.');
+    console.log(
+      '💡 실제 브라우저 환경에서는 실시간 키보드/마우스 입력이 감지됩니다.'
+    );
   } catch (error) {
     console.error('❌ 테스트 중 오류 발생:', error);
     process.exit(1);

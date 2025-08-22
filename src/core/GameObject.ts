@@ -1,6 +1,11 @@
 import { Component } from './Component';
+import {
+  EventManager,
+  EventType,
+  IEvent,
+  IEventListener,
+} from './EventManager';
 import { Transform } from './Transform';
-import { EventManager, IEventListener, IEvent, EventType } from './EventManager';
 
 /**
  * 게임 오브젝트의 기본 클래스
@@ -96,7 +101,9 @@ export class GameObject implements IEventListener {
   /**
    * 컴포넌트 가져오기
    */
-  public getComponent<T extends Component>(componentType: new (...args: any[]) => T): T | null {
+  public getComponent<T extends Component>(
+    componentType: new (...args: any[]) => T
+  ): T | null {
     const componentName = componentType.name;
     return (this.components.get(componentName) as T) || null;
   }
@@ -104,7 +111,9 @@ export class GameObject implements IEventListener {
   /**
    * 컴포넌트 존재 여부 확인
    */
-  public hasComponent<T extends Component>(componentType: new (...args: any[]) => T): boolean {
+  public hasComponent<T extends Component>(
+    componentType: new (...args: any[]) => T
+  ): boolean {
     const componentName = componentType.name;
     return this.components.has(componentName);
   }

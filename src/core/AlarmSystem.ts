@@ -57,7 +57,10 @@ export class Alarm {
     if (this.elapsed >= this.delay) {
       this.execute();
 
-      if (this.isRepeating && (this.maxRepeats === 0 || this.repeatCount < this.maxRepeats)) {
+      if (
+        this.isRepeating &&
+        (this.maxRepeats === 0 || this.repeatCount < this.maxRepeats)
+      ) {
         // 반복 알람인 경우 재설정
         this.elapsed = 0;
         this.repeatCount++;
@@ -202,7 +205,9 @@ export class AlarmSystem {
    */
   public setAlarm(slot: number, delay: number, callback: () => void): void {
     if (slot < 0 || slot >= this.ALARM_SLOTS) {
-      console.warn(`Invalid alarm slot: ${slot}. Must be 0-${this.ALARM_SLOTS - 1}`);
+      console.warn(
+        `Invalid alarm slot: ${slot}. Must be 0-${this.ALARM_SLOTS - 1}`
+      );
       return;
     }
 
@@ -300,7 +305,9 @@ export class AlarmSystem {
    * @returns 슬롯에 활성 알람이 있는지 여부
    */
   public isAlarmSlotActive(slot: number): boolean {
-    return slot >= 0 && slot < this.ALARM_SLOTS && this.alarmSlots[slot] !== null;
+    return (
+      slot >= 0 && slot < this.ALARM_SLOTS && this.alarmSlots[slot] !== null
+    );
   }
 
   /**

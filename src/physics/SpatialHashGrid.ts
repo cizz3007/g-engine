@@ -215,7 +215,12 @@ export class SpatialHashGrid {
    * 두 바운딩 박스가 겹치는지 검사
    */
   private boundsOverlap(a: AABB, b: AABB): boolean {
-    return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+    return !(
+      a.right < b.left ||
+      a.left > b.right ||
+      a.bottom < b.top ||
+      a.top > b.bottom
+    );
   }
 
   /**
@@ -236,7 +241,9 @@ export class SpatialHashGrid {
       ...this.stats,
       activeCells: this.grid.size,
       averageQueryTime:
-        this.stats.queryCount > 0 ? this.stats.totalQueryTime / this.stats.queryCount : 0,
+        this.stats.queryCount > 0
+          ? this.stats.totalQueryTime / this.stats.queryCount
+          : 0,
     };
   }
 
@@ -284,7 +291,8 @@ export class SpatialHashGrid {
       totalObjects: this.stats.totalObjects,
       cellSize: this.cellSize,
       cellDistribution,
-      averageObjectsPerCell: this.stats.totalObjects / Math.max(1, this.grid.size),
+      averageObjectsPerCell:
+        this.stats.totalObjects / Math.max(1, this.grid.size),
     };
   }
 }

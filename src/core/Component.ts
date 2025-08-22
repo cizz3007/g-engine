@@ -181,14 +181,18 @@ export abstract class Component {
   /**
    * 다른 컴포넌트 가져오기
    */
-  public getComponent<T extends Component>(componentType: new (...args: any[]) => T): T | null {
+  public getComponent<T extends Component>(
+    componentType: new (...args: any[]) => T
+  ): T | null {
     return this.gameObject?.getComponent(componentType) || null;
   }
 
   /**
    * 다른 컴포넌트 존재 여부 확인
    */
-  public hasComponent<T extends Component>(componentType: new (...args: any[]) => T): boolean {
+  public hasComponent<T extends Component>(
+    componentType: new (...args: any[]) => T
+  ): boolean {
     return this.gameObject?.hasComponent(componentType) || false;
   }
 

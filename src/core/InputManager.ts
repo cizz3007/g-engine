@@ -108,11 +108,17 @@ export class InputManager {
   }
 
   public isKeyJustPressed(keyCode: string): boolean {
-    return (this.keys.get(keyCode) || false) && !(this.previousKeys.get(keyCode) || false);
+    return (
+      (this.keys.get(keyCode) || false) &&
+      !(this.previousKeys.get(keyCode) || false)
+    );
   }
 
   public isKeyJustReleased(keyCode: string): boolean {
-    return !(this.keys.get(keyCode) || false) && (this.previousKeys.get(keyCode) || false);
+    return (
+      !(this.keys.get(keyCode) || false) &&
+      (this.previousKeys.get(keyCode) || false)
+    );
   }
 
   // 마우스 입력 메서드들
@@ -122,13 +128,15 @@ export class InputManager {
 
   public isMouseButtonJustPressed(button: number): boolean {
     return (
-      (this.mouseButtons.get(button) || false) && !(this.previousMouseButtons.get(button) || false)
+      (this.mouseButtons.get(button) || false) &&
+      !(this.previousMouseButtons.get(button) || false)
     );
   }
 
   public isMouseButtonJustReleased(button: number): boolean {
     return (
-      !(this.mouseButtons.get(button) || false) && (this.previousMouseButtons.get(button) || false)
+      !(this.mouseButtons.get(button) || false) &&
+      (this.previousMouseButtons.get(button) || false)
     );
   }
 

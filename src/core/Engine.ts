@@ -57,7 +57,10 @@ export class Engine {
     this.audioManager = new AudioManager();
     this.renderer = new Renderer();
     this.layerSystem = LayerSystem.getInstance();
-    this.gameLoop = new GameLoop(this.update.bind(this), this.render.bind(this));
+    this.gameLoop = new GameLoop(
+      this.update.bind(this),
+      this.render.bind(this)
+    );
 
     // 성능 모니터링 시작
     this.performanceMonitor.start();
@@ -116,7 +119,10 @@ export class Engine {
     if (!this.isRunning || this.isPaused) return;
 
     const currentTime = performance.now();
-    this.deltaTime = Math.min(currentTime - this.lastFrameTime, this.maxFrameTime);
+    this.deltaTime = Math.min(
+      currentTime - this.lastFrameTime,
+      this.maxFrameTime
+    );
     this.lastFrameTime = currentTime;
 
     // 성능 모니터링

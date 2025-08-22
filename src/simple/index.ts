@@ -68,9 +68,13 @@ function runSimpleTest() {
   // 상태 출력
   console.log('\n=== 현재 상태 ===');
   console.log(`엔진: ${engine.getStatus()}`);
-  console.log(`플레이어 위치: (${player.getPosition().x}, ${player.getPosition().y})`);
+  console.log(
+    `플레이어 위치: (${player.getPosition().x}, ${player.getPosition().y})`
+  );
   console.log(`적 위치: (${enemy.getPosition().x}, ${enemy.getPosition().y})`);
-  console.log(`아이템 위치: (${item.getPosition().x}, ${item.getPosition().y})`);
+  console.log(
+    `아이템 위치: (${item.getPosition().x}, ${item.getPosition().y})`
+  );
 
   // 엔진 정지
   engine.stop();

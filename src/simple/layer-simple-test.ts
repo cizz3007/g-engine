@@ -12,7 +12,9 @@ function runSimpleLayerTest(): void {
   console.log('📋 기본 레이어들:');
   const defaultLayers = layerSystem.getAllLayers();
   for (const layer of defaultLayers) {
-    console.log(`  - ${layer.name} (${layer.type}): 우선순위 ${layer.priority}`);
+    console.log(
+      `  - ${layer.name} (${layer.type}): 우선순위 ${layer.priority}`
+    );
   }
   console.log('');
 
@@ -20,19 +22,39 @@ function runSimpleLayerTest(): void {
   console.log('🔧 커스텀 레이어 생성:');
 
   // 플레이어 레이어 (높은 우선순위)
-  const playerLayer = new Layer('player_layer', 'Player Layer', LayerType.INSTANCE, 200);
+  const playerLayer = new Layer(
+    'player_layer',
+    'Player Layer',
+    LayerType.INSTANCE,
+    200
+  );
   layerSystem.addLayer(playerLayer);
 
   // 적 레이어 (중간 우선순위)
-  const enemyLayer = new Layer('enemy_layer', 'Enemy Layer', LayerType.INSTANCE, 150);
+  const enemyLayer = new Layer(
+    'enemy_layer',
+    'Enemy Layer',
+    LayerType.INSTANCE,
+    150
+  );
   layerSystem.addLayer(enemyLayer);
 
   // 파티클 레이어 (낮은 우선순위)
-  const particleLayer = new Layer('particle_layer', 'Particle Layer', LayerType.OBJECT, -100);
+  const particleLayer = new Layer(
+    'particle_layer',
+    'Particle Layer',
+    LayerType.OBJECT,
+    -100
+  );
   layerSystem.addLayer(particleLayer);
 
   // UI 오버레이 레이어 (매우 높은 우선순위)
-  const uiOverlayLayer = new Layer('ui_overlay', 'UI Overlay', LayerType.UI, 1500);
+  const uiOverlayLayer = new Layer(
+    'ui_overlay',
+    'UI Overlay',
+    LayerType.UI,
+    1500
+  );
   layerSystem.addLayer(uiOverlayLayer);
 
   console.log('  - Player Layer: 우선순위 200');
@@ -45,11 +67,21 @@ function runSimpleLayerTest(): void {
   console.log('🏗️ 레이어 계층 구조 테스트:');
 
   // 플레이어 레이어에 하위 레이어 추가
-  const playerSubLayer = new Layer('player_sub', 'Player Sub', LayerType.OBJECT, 210);
+  const playerSubLayer = new Layer(
+    'player_sub',
+    'Player Sub',
+    LayerType.OBJECT,
+    210
+  );
   playerLayer.addChildLayer(playerSubLayer);
 
   // 적 레이어에 하위 레이어 추가
-  const enemySubLayer = new Layer('enemy_sub', 'Enemy Sub', LayerType.OBJECT, 160);
+  const enemySubLayer = new Layer(
+    'enemy_sub',
+    'Enemy Sub',
+    LayerType.OBJECT,
+    160
+  );
   enemyLayer.addChildLayer(enemySubLayer);
 
   console.log('  - Player Layer → Player Sub Layer');
@@ -94,7 +126,9 @@ function runSimpleLayerTest(): void {
   for (let i = 0; i < allLayers.length; i++) {
     const layer = allLayers[i];
     if (layer) {
-      console.log(`  ${i + 1}. ${layer.name} (${layer.type}): 우선순위 ${layer.priority}`);
+      console.log(
+        `  ${i + 1}. ${layer.name} (${layer.type}): 우선순위 ${layer.priority}`
+      );
     }
   }
   console.log('');
@@ -125,7 +159,9 @@ function runSimpleLayerTest(): void {
   console.log(`    * 가시성: ${playerState.isVisible}`);
   console.log(`    * 활성화: ${playerState.isActive}`);
   console.log(`    * 투명도: ${playerState.opacity}`);
-  console.log(`    * 위치: (${playerState.position.x}, ${playerState.position.y})`);
+  console.log(
+    `    * 위치: (${playerState.position.x}, ${playerState.position.y})`
+  );
   console.log(`    * 크기: (${playerState.scale.x}, ${playerState.scale.y})`);
   console.log(`    * 회전: ${playerState.rotation}`);
   console.log(`    * 게임 오브젝트: ${playerState.gameObjects.size}개`);
@@ -150,7 +186,12 @@ function runLayerPerformanceTest(): void {
 
   // 100개의 레이어 생성
   for (let i = 0; i < 100; i++) {
-    const layer = new Layer(`perf_layer_${i}`, `Performance Layer ${i}`, LayerType.OBJECT, i);
+    const layer = new Layer(
+      `perf_layer_${i}`,
+      `Performance Layer ${i}`,
+      LayerType.OBJECT,
+      i
+    );
     layerSystem.addLayer(layer);
   }
 
@@ -169,13 +210,17 @@ function runLayerPerformanceTest(): void {
   const updateTime = updateEndTime - updateStartTime;
 
   console.log(`  - 100 프레임 업데이트 시간: ${updateTime.toFixed(2)}ms`);
-  console.log(`  - 평균 프레임당 업데이트 시간: ${(updateTime / 100).toFixed(3)}ms`);
+  console.log(
+    `  - 평균 프레임당 업데이트 시간: ${(updateTime / 100).toFixed(3)}ms`
+  );
 
   // 최종 통계
   const finalStats = layerSystem.getStats();
   console.log(`  - 최종 레이어 수: ${finalStats.totalLayers}`);
   console.log(`  - 최종 오브젝트 수: ${finalStats.totalGameObjects}`);
-  console.log(`  - 예상 메모리 사용량: ${(finalStats.memoryUsage / 1024).toFixed(2)}KB`);
+  console.log(
+    `  - 예상 메모리 사용량: ${(finalStats.memoryUsage / 1024).toFixed(2)}KB`
+  );
 
   console.log('\n✅ 레이어 성능 테스트가 완료되었습니다!');
 }

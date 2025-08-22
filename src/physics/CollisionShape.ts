@@ -71,7 +71,11 @@ export class AABB extends CollisionShape {
   public width: number;
   public height: number;
 
-  constructor(position: Vector2 = new Vector2(), width: number = 1, height: number = 1) {
+  constructor(
+    position: Vector2 = new Vector2(),
+    width: number = 1,
+    height: number = 1
+  ) {
     super(CollisionShapeType.AABB, position);
     this.width = width;
     this.height = height;
@@ -107,13 +111,22 @@ export class AABB extends CollisionShape {
   }
 
   public intersectsCircle(circle: Circle): boolean {
-    const closestX = Math.max(this.left, Math.min(circle.position.x, this.right));
-    const closestY = Math.max(this.top, Math.min(circle.position.y, this.bottom));
+    const closestX = Math.max(
+      this.left,
+      Math.min(circle.position.x, this.right)
+    );
+    const closestY = Math.max(
+      this.top,
+      Math.min(circle.position.y, this.bottom)
+    );
 
     const distanceX = circle.position.x - closestX;
     const distanceY = circle.position.y - closestY;
 
-    return distanceX * distanceX + distanceY * distanceY <= circle.radius * circle.radius;
+    return (
+      distanceX * distanceX + distanceY * distanceY <=
+      circle.radius * circle.radius
+    );
   }
 
   getCollisionInfo(other: CollisionShape): CollisionInfo {
@@ -133,21 +146,27 @@ export class AABB extends CollisionShape {
     if (other.type === CollisionShapeType.AABB) {
       const otherAABB = other as AABB;
 
-      const overlapX = Math.min(this.right, otherAABB.right) - Math.max(this.left, otherAABB.left);
-      const overlapY = Math.min(this.bottom, otherAABB.bottom) - Math.max(this.top, otherAABB.top);
+      const overlapX =
+        Math.min(this.right, otherAABB.right) -
+        Math.max(this.left, otherAABB.left);
+      const overlapY =
+        Math.min(this.bottom, otherAABB.bottom) -
+        Math.max(this.top, otherAABB.top);
 
       if (overlapX < overlapY) {
         info.penetrationDepth = overlapX;
         info.normal.x = this.position.x < otherAABB.position.x ? -1 : 1;
         info.normal.y = 0;
-        info.contactPoint.x = this.position.x < otherAABB.position.x ? this.right : this.left;
+        info.contactPoint.x =
+          this.position.x < otherAABB.position.x ? this.right : this.left;
         info.contactPoint.y = this.position.y;
       } else {
         info.penetrationDepth = overlapY;
         info.normal.x = 0;
         info.normal.y = this.position.y < otherAABB.position.y ? -1 : 1;
         info.contactPoint.x = this.position.x;
-        info.contactPoint.y = this.position.y < otherAABB.position.y ? this.bottom : this.top;
+        info.contactPoint.y =
+          this.position.y < otherAABB.position.y ? this.bottom : this.top;
       }
     }
 
@@ -163,7 +182,10 @@ export class AABB extends CollisionShape {
    */
   containsPoint(point: Vector2): boolean {
     return (
-      point.x >= this.left && point.x <= this.right && point.y >= this.top && point.y <= this.bottom
+      point.x >= this.left &&
+      point.x <= this.right &&
+      point.y >= this.top &&
+      point.y <= this.bottom
     );
   }
 }

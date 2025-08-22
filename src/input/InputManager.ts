@@ -45,7 +45,8 @@ class KeyboardState {
 
   updateKey(keyCode: KeyCode, pressed: boolean): void {
     const currentState = this.keyStates.get(keyCode) || InputState.UP;
-    const wasPressed = currentState === InputState.DOWN || currentState === InputState.PRESSED;
+    const wasPressed =
+      currentState === InputState.DOWN || currentState === InputState.PRESSED;
 
     if (pressed && !wasPressed) {
       this.keyStates.set(keyCode, InputState.PRESSED);
@@ -105,7 +106,8 @@ class MouseState {
 
   updateButton(button: MouseButton, pressed: boolean): void {
     const currentState = this.buttonStates.get(button) || InputState.UP;
-    const wasPressed = currentState === InputState.DOWN || currentState === InputState.PRESSED;
+    const wasPressed =
+      currentState === InputState.DOWN || currentState === InputState.PRESSED;
 
     if (pressed && !wasPressed) {
       this.buttonStates.set(button, InputState.PRESSED);
@@ -258,20 +260,26 @@ export class InputManager {
    */
   private setupEventListeners(): void {
     // 키보드 이벤트
-    const keyDownHandler = (event: any) => this.handleKeyboardEvent(event, true);
+    const keyDownHandler = (event: any) =>
+      this.handleKeyboardEvent(event, true);
     const keyUpHandler = (event: any) => this.handleKeyboardEvent(event, false);
 
     // 마우스 이벤트
-    const mouseDownHandler = (event: any) => this.handleMouseButtonEvent(event, true);
-    const mouseUpHandler = (event: any) => this.handleMouseButtonEvent(event, false);
+    const mouseDownHandler = (event: any) =>
+      this.handleMouseButtonEvent(event, true);
+    const mouseUpHandler = (event: any) =>
+      this.handleMouseButtonEvent(event, false);
     const mouseMoveHandler = (event: any) => this.handleMouseMoveEvent(event);
     const wheelHandler = (event: any) => this.handleWheelEvent(event);
 
     // 터치 이벤트
-    const touchStartHandler = (event: any) => this.handleTouchEvent(event, 'start');
-    const touchMoveHandler = (event: any) => this.handleTouchEvent(event, 'move');
+    const touchStartHandler = (event: any) =>
+      this.handleTouchEvent(event, 'start');
+    const touchMoveHandler = (event: any) =>
+      this.handleTouchEvent(event, 'move');
     const touchEndHandler = (event: any) => this.handleTouchEvent(event, 'end');
-    const touchCancelHandler = (event: any) => this.handleTouchEvent(event, 'cancel');
+    const touchCancelHandler = (event: any) =>
+      this.handleTouchEvent(event, 'cancel');
 
     // 이벤트 리스너 저장 (나중에 제거하기 위해)
     this.eventListeners.set('keydown', keyDownHandler);
@@ -386,7 +394,10 @@ export class InputManager {
   /**
    * 터치 이벤트 처리
    */
-  private handleTouchEvent(event: any, state: 'start' | 'move' | 'end' | 'cancel'): void {
+  private handleTouchEvent(
+    event: any,
+    state: 'start' | 'move' | 'end' | 'cancel'
+  ): void {
     this.stats.touchEvents++;
 
     const touches: TouchPoint[] = [];
@@ -399,7 +410,10 @@ export class InputManager {
         id: touch.identifier,
         position: new Vector2(touch.clientX, touch.clientY),
         pressure: (touch as any).force || 1.0,
-        radius: new Vector2((touch as any).radiusX || 1, (touch as any).radiusY || 1),
+        radius: new Vector2(
+          (touch as any).radiusX || 1,
+          (touch as any).radiusY || 1
+        ),
         timestamp: performance.now(),
       };
 
@@ -416,7 +430,10 @@ export class InputManager {
         id: touch.identifier,
         position: new Vector2(touch.clientX, touch.clientY),
         pressure: (touch as any).force || 1.0,
-        radius: new Vector2((touch as any).radiusX || 1, (touch as any).radiusY || 1),
+        radius: new Vector2(
+          (touch as any).radiusX || 1,
+          (touch as any).radiusY || 1
+        ),
         timestamp: performance.now(),
       };
 
@@ -546,7 +563,10 @@ export class InputManager {
 
           for (const gamepadButton of binding.gamepadButtons) {
             const buttonState = gamepadState.buttons[gamepadButton];
-            if (buttonState === InputState.DOWN || buttonState === InputState.PRESSED) {
+            if (
+              buttonState === InputState.DOWN ||
+              buttonState === InputState.PRESSED
+            ) {
               isActive = true;
               value = 1.0;
               break;
@@ -563,7 +583,8 @@ export class InputManager {
         ? currentAction?.state === InputState.DOWN
           ? InputState.DOWN
           : InputState.PRESSED
-        : currentAction?.state === InputState.DOWN || currentAction?.state === InputState.PRESSED
+        : currentAction?.state === InputState.DOWN ||
+            currentAction?.state === InputState.PRESSED
           ? InputState.RELEASED
           : InputState.UP;
 
@@ -660,7 +681,9 @@ export class InputManager {
   }
 
   getConnectedGamepads(): GamepadState[] {
-    return Array.from(this.gamepadStates.values()).filter(state => state.connected);
+    return Array.from(this.gamepadStates.values()).filter(
+      state => state.connected
+    );
   }
 
   /**
@@ -710,7 +733,11 @@ export class InputManager {
 
   isActionDown(actionName: string): boolean {
     const action = this.inputActions.get(actionName);
-    return action?.state === InputState.DOWN || action?.state === InputState.PRESSED || false;
+    return (
+      action?.state === InputState.DOWN ||
+      action?.state === InputState.PRESSED ||
+      false
+    );
   }
 
   isActionReleased(actionName: string): boolean {
@@ -730,8 +757,12 @@ export class InputManager {
     return {
       ...this.stats,
       averageUpdateTime:
-        this.stats.updateCount > 0 ? this.stats.totalUpdateTime / this.stats.updateCount : 0,
-      activeContexts: Array.from(this.inputContexts.values()).filter(ctx => ctx.enabled).length,
+        this.stats.updateCount > 0
+          ? this.stats.totalUpdateTime / this.stats.updateCount
+          : 0,
+      activeContexts: Array.from(this.inputContexts.values()).filter(
+        ctx => ctx.enabled
+      ).length,
       totalActions: this.inputActions.size,
       connectedGamepads: this.getConnectedGamepads().length,
     };

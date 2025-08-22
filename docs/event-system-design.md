@@ -128,7 +128,9 @@ export class EventManager {
     this.listeners.get(type)!.push(listener);
 
     // 우선순위별 정렬
-    this.listeners.get(type)!.sort((a, b) => (b.priority || 0) - (a.priority || 0));
+    this.listeners
+      .get(type)!
+      .sort((a, b) => (b.priority || 0) - (a.priority || 0));
   }
 
   // 이벤트 제거

@@ -15,23 +15,23 @@ function createWindow() {
       contextIsolation: true,
       enableRemoteModule: false,
       webSecurity: true,
-      preload: path.join(__dirname, 'preload.js')
+      preload: path.join(__dirname, 'preload.js'),
     },
     icon: path.join(__dirname, 'assets', 'icon.svg'),
     titleBarStyle: 'default',
-    show: false
+    show: false,
   });
-  
+
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
-  
+
   if (process.env.NODE_ENV === 'development') {
     mainWindow.webContents.openDevTools();
   }
-  
+
   mainWindow.once('ready-to-show', () => {
     mainWindow.show();
   });
-  
+
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
@@ -39,7 +39,7 @@ function createWindow() {
 
 app.whenReady().then(() => {
   createWindow();
-  
+
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
       createWindow();
@@ -63,21 +63,21 @@ const template = [
         accelerator: 'CmdOrCtrl+N',
         click: () => {
           mainWindow.webContents.send('menu:new-project');
-        }
+        },
       },
       {
         label: '프로젝트 열기',
         accelerator: 'CmdOrCtrl+O',
         click: () => {
           mainWindow.webContents.send('menu:open-project');
-        }
+        },
       },
       {
         label: '프로젝트 저장',
         accelerator: 'CmdOrCtrl+S',
         click: () => {
           mainWindow.webContents.send('menu:save-project');
-        }
+        },
       },
       { type: 'separator' },
       {
@@ -85,9 +85,9 @@ const template = [
         accelerator: process.platform === 'darwin' ? 'Cmd+Q' : 'Ctrl+Q',
         click: () => {
           app.quit();
-        }
-      }
-    ]
+        },
+      },
+    ],
   },
   {
     label: '게임',
@@ -97,16 +97,16 @@ const template = [
         accelerator: 'F5',
         click: () => {
           mainWindow.webContents.send('menu:run-game');
-        }
+        },
       },
       {
         label: '게임 중지',
         accelerator: 'Shift+F5',
         click: () => {
           mainWindow.webContents.send('menu:stop-game');
-        }
-      }
-    ]
+        },
+      },
+    ],
   },
   {
     label: '도구',
@@ -116,9 +116,9 @@ const template = [
         accelerator: 'CmdOrCtrl+,',
         click: () => {
           mainWindow.webContents.send('menu:settings');
-        }
-      }
-    ]
+        },
+      },
+    ],
   },
   {
     label: '도움말',
@@ -127,10 +127,10 @@ const template = [
         label: '정보',
         click: () => {
           mainWindow.webContents.send('menu:about');
-        }
-      }
-    ]
-  }
+        },
+      },
+    ],
+  },
 ];
 
 // macOS 메뉴 설정
@@ -146,8 +146,8 @@ if (process.platform === 'darwin') {
       { role: 'hideothers', label: 'Hide Others' },
       { role: 'unhide', label: 'Show All' },
       { type: 'separator' },
-      { role: 'quit', label: `${app.getName()} 종료` }
-    ]
+      { role: 'quit', label: `${app.getName()} 종료` },
+    ],
   });
 }
 
@@ -161,15 +161,16 @@ ipcMain.handle('dialog:openFile', async () => {
     filters: [
       { name: 'TypeScript Files', extensions: ['ts'] },
       { name: 'JavaScript Files', extensions: ['js'] },
-      { name: 'All Files', extensions: ['*'] }
-    ]
+      { name: 'JSON Files', extensions: ['json'] },
+      { name: 'All Files', extensions: ['*'] },
+    ],
   });
   return result;
 });
 
 ipcMain.handle('dialog:openFolder', async () => {
   const result = await dialog.showOpenDialog(mainWindow, {
-    properties: ['openDirectory']
+    properties: ['openDirectory'],
   });
   return result;
 });
@@ -179,15 +180,78 @@ ipcMain.handle('dialog:saveFile', async (event, content, defaultPath) => {
     defaultPath: defaultPath || 'game.ts',
     filters: [
       { name: 'TypeScript Files', extensions: ['ts'] },
-      { name: 'JavaScript Files', extensions: ['js'] }
-    ]
+      { name: 'JavaScript Files', extensions: ['js'] },
+      { name: 'JSON Files', extensions: ['json'] },
+    ],
   });
-  
+
   if (!result.canceled && result.filePath) {
-    fs.writeFileSync(result.filePath, content, 'utf8');
-    return { success: true, filePath: result.filePath };
+    try {
+      fs.writeFileSync(result.filePath, content, 'utf8');
+      return { success: true, filePath: result.filePath };
+    } catch (error) {
+      return { success: false, error: error.message };
+    }
   }
   return { success: false };
+});
+
+// 개별 파일 저장
+ipcMain.handle('file:save', async (event, filePath, content) => {
+  try {
+    // 디렉토리가 없으면 생성
+    const dir = path.dirname(filePath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+
+    fs.writeFileSync(filePath, content, 'utf8');
+    return { success: true, filePath };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+
+// 개별 파일 불러오기
+ipcMain.handle('file:open', async (event, filePath) => {
+  try {
+    if (fs.existsSync(filePath)) {
+      const content = fs.readFileSync(filePath, 'utf8');
+      return { success: true, content, filePath };
+    } else {
+      return { success: false, error: '파일을 찾을 수 없습니다.' };
+    }
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+
+// 파일 존재 여부 확인
+ipcMain.handle('file:exists', async (event, filePath) => {
+  try {
+    return { success: true, exists: fs.existsSync(filePath) };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+
+// 디렉토리 내용 읽기
+ipcMain.handle('file:readDir', async (event, dirPath) => {
+  try {
+    if (fs.existsSync(dirPath)) {
+      const items = fs.readdirSync(dirPath, { withFileTypes: true });
+      const files = items.map(item => ({
+        name: item.name,
+        isDirectory: item.isDirectory(),
+        path: path.join(dirPath, item.name),
+      }));
+      return { success: true, files };
+    } else {
+      return { success: false, error: '디렉토리를 찾을 수 없습니다.' };
+    }
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
 });
 
 ipcMain.handle('project:create', async (event, projectData) => {
@@ -196,17 +260,17 @@ ipcMain.handle('project:create', async (event, projectData) => {
     if (!fs.existsSync(projectPath)) {
       fs.mkdirSync(projectPath, { recursive: true });
     }
-    
+
     // 기본 프로젝트 파일 생성
     const defaultFiles = {
       'game.ts': projectData.gameCode || '// 기본 게임 코드\n',
-      'project.json': JSON.stringify(projectData, null, 2)
+      'project.json': JSON.stringify(projectData, null, 2),
     };
-    
+
     for (const [filename, content] of Object.entries(defaultFiles)) {
       fs.writeFileSync(path.join(projectPath, filename), content, 'utf8');
     }
-    
+
     return { success: true, projectPath };
   } catch (error) {
     return { success: false, error: error.message };
@@ -218,14 +282,14 @@ ipcMain.handle('project:open', async (event, projectPath) => {
     if (fs.existsSync(projectPath)) {
       const projectFiles = fs.readdirSync(projectPath);
       const files = {};
-      
+
       for (const file of projectFiles) {
         if (file.endsWith('.ts') || file.endsWith('.js')) {
           const filePath = path.join(projectPath, file);
           files[file] = fs.readFileSync(filePath, 'utf8');
         }
       }
-      
+
       return { success: true, files, projectPath };
     }
     return { success: false, error: '프로젝트 폴더를 찾을 수 없습니다.' };
@@ -240,12 +304,12 @@ ipcMain.handle('project:save', async (event, projectData) => {
     if (!fs.existsSync(projectPath)) {
       fs.mkdirSync(projectPath, { recursive: true });
     }
-    
+
     for (const [filename, content] of Object.entries(projectData.files)) {
       const filePath = path.join(projectPath, filename);
       fs.writeFileSync(filePath, content, 'utf8');
     }
-    
+
     return { success: true };
   } catch (error) {
     return { success: false, error: error.message };
@@ -307,6 +371,6 @@ ipcMain.handle('app:info', async () => {
     name: app.getName(),
     version: app.getVersion(),
     platform: process.platform,
-    arch: process.arch
+    arch: process.arch,
   };
 });

@@ -5,6 +5,7 @@
 ## ✨ 주요 기능
 
 ### 🎮 게임 엔진
+
 - **고성능 렌더링**: WebGL 기반 렌더링 시스템
 - **물리 엔진**: 충돌 감지 및 물리 시뮬레이션
 - **오디오 시스템**: 3D 공간 오디오 지원
@@ -13,6 +14,7 @@
 - **계층 시스템**: 게임 객체 계층 구조 관리
 
 ### 🖥️ 통합 개발 환경 (IDE)
+
 - **코드 에디터**: TypeScript/JavaScript 코드 편집
 - **프로젝트 관리**: 프로젝트 생성, 열기, 저장
 - **실시간 미리보기**: 게임 실행 및 디버깅
@@ -22,11 +24,13 @@
 ## 🚀 빠른 시작
 
 ### 필수 요구사항
-- Node.js 18+ 
+
+- Node.js 18+
 - Yarn 패키지 매니저
 - TypeScript 컴파일러
 
 ### 설치
+
 ```bash
 # 저장소 클론
 git clone https://github.com/your-username/g-engine.git
@@ -40,6 +44,7 @@ yarn build
 ```
 
 ### 개발 모드 실행
+
 ```bash
 # 웹 버전 실행
 yarn dev:web
@@ -59,38 +64,44 @@ run-ide.bat
 ### 일렉트론 IDE 사용법
 
 #### 1. 새 프로젝트 생성
+
 - `Ctrl+N` 또는 "파일 > 새 프로젝트" 메뉴 사용
 - 프로젝트 이름과 저장 경로 지정
 - 기본 게임 템플릿 선택
 
 #### 2. 프로젝트 열기
+
 - `Ctrl+O` 또는 "파일 > 프로젝트 열기" 메뉴 사용
 - 기존 프로젝트 폴더 선택
 
 #### 3. 코드 편집
+
 - 중앙 코드 에디터에서 TypeScript/JavaScript 코드 작성
 - G-Engine API 사용하여 게임 로직 구현
 - 실시간 문법 검사 및 자동 완성
 
 #### 4. 게임 실행
+
 - `F5` 키 또는 "게임 > 게임 실행" 메뉴 사용
 - 게임 뷰에서 실시간 게임 실행 확인
 - `Shift+F5`로 게임 중지
 
 #### 5. 프로젝트 저장
+
 - `Ctrl+S` 또는 "파일 > 프로젝트 저장" 메뉴 사용
 - 자동 저장 기능 지원
 
 ### 키보드 단축키
-| 기능 | Windows/Linux | macOS |
-|------|---------------|-------|
-| 새 프로젝트 | `Ctrl+N` | `Cmd+N` |
-| 프로젝트 열기 | `Ctrl+O` | `Cmd+O` |
-| 프로젝트 저장 | `Ctrl+S` | `Cmd+S` |
-| 게임 실행 | `F5` | `F5` |
-| 게임 중지 | `Shift+F5` | `Shift+F5` |
-| 설정 | `Ctrl+,` | `Cmd+,` |
-| 앱 종료 | `Ctrl+Q` | `Cmd+Q` |
+
+| 기능          | Windows/Linux | macOS      |
+| ------------- | ------------- | ---------- |
+| 새 프로젝트   | `Ctrl+N`      | `Cmd+N`    |
+| 프로젝트 열기 | `Ctrl+O`      | `Cmd+O`    |
+| 프로젝트 저장 | `Ctrl+S`      | `Cmd+S`    |
+| 게임 실행     | `F5`          | `F5`       |
+| 게임 중지     | `Shift+F5`    | `Shift+F5` |
+| 설정          | `Ctrl+,`      | `Cmd+,`    |
+| 앱 종료       | `Ctrl+Q`      | `Cmd+Q`    |
 
 ## 🏗️ 프로젝트 구조
 
@@ -118,6 +129,7 @@ g-engine/
 ## 🔧 빌드 및 배포
 
 ### 개발 빌드
+
 ```bash
 # TypeScript 컴파일
 yarn build
@@ -130,6 +142,7 @@ yarn build:web
 ```
 
 ### 배포용 빌드
+
 ```bash
 # 일렉트론 앱 패키징
 yarn build:electron
@@ -138,7 +151,9 @@ yarn build:electron
 ```
 
 ### 빌드 설정
+
 `package.json`의 `build` 섹션에서 다음 설정을 조정할 수 있습니다:
+
 - `appId`: 애플리케이션 식별자
 - `productName`: 제품 이름
 - `directories.output`: 출력 디렉토리
@@ -163,7 +178,9 @@ yarn benchmark
 ### 핵심 클래스
 
 #### Engine
+
 게임 엔진의 메인 클래스입니다.
+
 ```typescript
 import { Engine } from 'g-engine';
 
@@ -173,7 +190,9 @@ engine.stop();
 ```
 
 #### GameObject
+
 게임 내 모든 객체의 기본 클래스입니다.
+
 ```typescript
 import { GameObject, Transform } from 'g-engine';
 
@@ -182,7 +201,9 @@ player.addComponent(new Transform());
 ```
 
 #### Transform
+
 게임 객체의 위치, 회전, 크기를 관리합니다.
+
 ```typescript
 import { Transform, Vector2 } from 'g-engine';
 
@@ -196,19 +217,23 @@ transform.scale = new Vector2(2, 2);
 ### 일반적인 문제
 
 #### 1. 일렉트론 IDE가 실행되지 않음
+
 - `yarn build` 명령으로 먼저 프로젝트를 빌드하세요
 - Node.js 버전이 18 이상인지 확인하세요
 - 의존성이 올바르게 설치되었는지 확인하세요
 
 #### 2. 게임 엔진 로드 실패
+
 - `dist/` 폴더에 빌드된 파일이 있는지 확인하세요
 - TypeScript 컴파일 오류가 없는지 확인하세요
 
 #### 3. 모듈 로드 오류
+
 - `package.json`의 `main` 필드가 올바른지 확인하세요
 - ES 모듈과 CommonJS 모듈 호환성 문제일 수 있습니다
 
 ### 디버깅
+
 - 개발자 도구를 열어 콘솔 오류를 확인하세요
 - `yarn dev:electron` 명령으로 개발 모드에서 실행하세요
 - 일렉트론 로그를 확인하세요

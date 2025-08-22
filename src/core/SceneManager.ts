@@ -174,7 +174,12 @@ export class SceneManager {
   /**
    * 특정 영역의 게임 오브젝트들 가져오기 (공간 해시 활용)
    */
-  public getGameObjectsInArea(x: number, y: number, width: number, height: number): GameObject[] {
+  public getGameObjectsInArea(
+    x: number,
+    y: number,
+    width: number,
+    height: number
+  ): GameObject[] {
     const result: GameObject[] = [];
     const startX = Math.floor(x / this.spatialHashSize);
     const startY = Math.floor(y / this.spatialHashSize);
@@ -210,7 +215,10 @@ export class SceneManager {
   ): boolean {
     const position = gameObject.transform.getWorldPosition();
     return (
-      position.x >= x && position.x <= x + width && position.y >= y && position.y <= y + height
+      position.x >= x &&
+      position.x <= x + width &&
+      position.y >= y &&
+      position.y <= y + height
     );
   }
 
@@ -243,7 +251,9 @@ export class SceneManager {
   public findGameObjectsWithComponent<T extends Component>(
     componentType: new (...args: any[]) => T
   ): GameObject[] {
-    return this.activeGameObjects.filter(obj => obj.hasComponent(componentType));
+    return this.activeGameObjects.filter(obj =>
+      obj.hasComponent(componentType)
+    );
   }
 
   /**
@@ -256,7 +266,8 @@ export class SceneManager {
       name: this.currentScene.name,
       activeObjects: this.activeGameObjects.length,
       inactiveObjects: this.inactiveGameObjects.length,
-      totalObjects: this.activeGameObjects.length + this.inactiveGameObjects.length,
+      totalObjects:
+        this.activeGameObjects.length + this.inactiveGameObjects.length,
       spatialHashCells: this.spatialHash.size,
     };
   }

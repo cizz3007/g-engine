@@ -26,7 +26,10 @@ export class GameLoop {
   private lastFPSUpdate: number = 0;
   private currentFPS: number = 0;
 
-  constructor(updateCallback: (deltaTime: number) => void, renderCallback: () => void) {
+  constructor(
+    updateCallback: (deltaTime: number) => void,
+    renderCallback: () => void
+  ) {
     this.updateCallback = updateCallback;
     this.renderCallback = renderCallback;
   }

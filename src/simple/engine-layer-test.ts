@@ -60,15 +60,30 @@ function runEngineLayerTest(): void {
   console.log('🔧 커스텀 레이어 생성:');
 
   // 플레이어 레이어
-  const playerLayer = new Layer('player_layer', 'Player Layer', LayerType.INSTANCE, 200);
+  const playerLayer = new Layer(
+    'player_layer',
+    'Player Layer',
+    LayerType.INSTANCE,
+    200
+  );
   layerSystem.addLayer(playerLayer);
 
   // 적 레이어
-  const enemyLayer = new Layer('enemy_layer', 'Enemy Layer', LayerType.INSTANCE, 150);
+  const enemyLayer = new Layer(
+    'enemy_layer',
+    'Enemy Layer',
+    LayerType.INSTANCE,
+    150
+  );
   layerSystem.addLayer(enemyLayer);
 
   // 파티클 레이어
-  const particleLayer = new Layer('particle_layer', 'Particle Layer', LayerType.OBJECT, -100);
+  const particleLayer = new Layer(
+    'particle_layer',
+    'Particle Layer',
+    LayerType.OBJECT,
+    -100
+  );
   layerSystem.addLayer(particleLayer);
 
   // UI 레이어

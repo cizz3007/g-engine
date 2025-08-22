@@ -69,7 +69,10 @@ export class Vector2 {
   }
 
   public equalsEpsilon(other: Vector2, epsilon: number = 0.0001): boolean {
-    return Math.abs(this.x - other.x) < epsilon && Math.abs(this.y - other.y) < epsilon;
+    return (
+      Math.abs(this.x - other.x) < epsilon &&
+      Math.abs(this.y - other.y) < epsilon
+    );
   }
 
   // 산술 연산 (메모리 할당 방지)

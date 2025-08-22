@@ -124,7 +124,8 @@ export class CollisionManager {
     this.stats.lastUpdateTime = updateTime;
     this.stats.totalUpdateTime += updateTime;
     this.stats.updateCount++;
-    this.stats.averageUpdateTime = this.stats.totalUpdateTime / this.stats.updateCount;
+    this.stats.averageUpdateTime =
+      this.stats.totalUpdateTime / this.stats.updateCount;
   }
 
   /**
@@ -152,7 +153,8 @@ export class CollisionManager {
 
         // 새로운 충돌인지 확인
         const isNewCollision =
-          !existingPair || existingPair.lastCollisionFrame < this.frameCounter - 1;
+          !existingPair ||
+          existingPair.lastCollisionFrame < this.frameCounter - 1;
 
         // 충돌 쌍 정보 업데이트
         this.collisionPairs.set(pairKey, {
@@ -296,7 +298,10 @@ export class CollisionManager {
     let currentDistance = 0;
 
     while (currentDistance < maxDistance) {
-      const currentPos = Vector2.add(origin, normalizedDir.clone().multiplyScalar(currentDistance));
+      const currentPos = Vector2.add(
+        origin,
+        normalizedDir.clone().multiplyScalar(currentDistance)
+      );
       const hits = this.queryPoint(currentPos);
 
       if (hits.length > 0) {
