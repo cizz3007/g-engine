@@ -1,3 +1,5 @@
+import { Vector2 } from '../math/Vector2';
+
 import {
   EventManager,
   EventType,
@@ -5,7 +7,6 @@ import {
   IEventListener,
 } from './EventManager';
 import { GameObject } from './GameObject';
-import { Vector2 } from '../math/Vector2';
 
 /**
  * 레이어 타입을 정의합니다

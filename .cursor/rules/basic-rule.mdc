@@ -8,3 +8,4 @@ alwaysApply: true
 - When use a JavaScript, If you expect the computation to become complex, consider using a **Worker API**.[https://developer.mozilla.org/ko/docs/Web/API/Worker](https://developer.mozilla.org/ko/docs/Web/API/Worker)
 - When building a UI, always use the **shadcn** library. For instructions, refer to the official site: [https://ui.shadcn.com/docs](https://ui.shadcn.com/docs)
 - When writing test files, always use **Vitest**. For instructions, refer to the official site: (https://vitest.dev/guide)
+- Always Response Korean

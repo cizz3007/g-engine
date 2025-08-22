@@ -3,8 +3,8 @@
  * EventManager와 AlarmSystem의 기본 기능을 테스트
  */
 
-import { EventManager, EventType, IEvent } from '../core/EventManager';
 import { AlarmSystem } from '../core/AlarmSystem';
+import { EventManager, EventType, IEvent } from '../core/EventManager';
 
 console.log('🎮 G-Engine 이벤트 시스템 테스트를 시작합니다!');
 

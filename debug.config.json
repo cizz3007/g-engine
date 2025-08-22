@@ -1,0 +1,56 @@
+{
+  "debug": {
+    "enabled": true,
+    "level": "detailed",
+    "features": {
+      "logging": true,
+      "errorTracking": true,
+      "performanceMonitoring": true,
+      "stackTraces": true,
+      "sourceMaps": true,
+      "hotReload": false,
+      "inspector": true
+    },
+    "console": {
+      "showTimestamps": true,
+      "showCategories": true,
+      "showPerformance": true,
+      "groupLogs": true
+    },
+    "performance": {
+      "trackMemory": true,
+      "trackCPU": true,
+      "trackFrameTime": true,
+      "trackNetwork": false,
+      "alertThresholds": {
+        "memory": 0.8,
+        "cpu": 0.9,
+        "frameTime": 16.67
+      }
+    }
+  },
+  "logging": {
+    "level": 3,
+    "enableConsole": true,
+    "enableFile": false,
+    "enablePerformance": true,
+    "maxEntries": 1000,
+    "categories": [
+      "engine",
+      "renderer",
+      "physics",
+      "audio",
+      "input",
+      "scene",
+      "game",
+      "development"
+    ]
+  },
+  "errorTracking": {
+    "enabled": true,
+    "maxErrors": 1000,
+    "trackPerformance": true,
+    "generateSuggestions": true,
+    "exportOnExit": true
+  }
+}

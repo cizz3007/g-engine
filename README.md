@@ -25,7 +25,7 @@
 
 ### 필수 요구사항
 
-- Node.js 18+
+- Node.js 18+ (ESM 지원)
 - Yarn 패키지 매니저
 - TypeScript 컴파일러
 
@@ -60,6 +60,88 @@ run-ide.bat
 ```
 
 ## 🛠️ 사용법
+
+### 🐛 디버깅 시스템
+
+G-Engine은 강력한 디버깅 시스템을 제공하여 개발 과정에서 발생하는 문제를 쉽게 파악하고 해결할 수 있습니다.
+
+#### 디버깅 모드 실행
+
+```bash
+# 디버깅 모드 (환경 변수는 .env 파일에서 설정)
+yarn debug
+
+# 디버깅 시스템 테스트
+yarn debug:test
+
+# Node.js 디버거 연결 (ESM 환경)
+yarn test:debug
+```
+
+**참고**: G-Engine은 ESM(ES Modules) 환경에서 실행됩니다. `tsx`를 사용하여 TypeScript 파일을 직접 실행합니다.
+
+#### 디버깅 기능
+
+- **고급 로깅 시스템**: 구조화된 로깅과 카테고리별 분류
+- **에러 추적**: 상세한 에러 정보와 스택 트레이스
+- **성능 모니터링**: 실시간 CPU, 메모리, 프레임 시간 추적
+- **디버그 리포트**: 자동 생성되는 상세한 디버그 정보
+- **개발자 도구**: 브라우저와 Node.js 환경 모두 지원
+
+#### 환경 변수 설정 (dotenv)
+
+G-Engine은 `dotenv`를 사용하여 환경 변수를 관리합니다. 프로젝트 루트에 `.env` 파일을 생성하여 설정하세요:
+
+```bash
+# .env 파일 예제
+
+# Node.js 환경
+NODE_ENV=development
+
+# 로그 설정
+LOG_LEVEL=3                    # 0: ERROR, 1: WARN, 2: INFO, 3: DEBUG, 4: TRACE
+LOG_ENABLE_CONSOLE=true
+LOG_ENABLE_FILE=false
+LOG_ENABLE_PERFORMANCE=true
+LOG_MAX_ENTRIES=1000
+
+# 디버그 설정
+DEBUG_ENABLED=true
+DEBUG_LEVEL=detailed           # basic, detailed, verbose, expert
+DEBUG_LOGGING=true
+DEBUG_ERROR_TRACKING=true
+DEBUG_PERFORMANCE_MONITORING=true
+DEBUG_STACK_TRACES=true
+DEBUG_SOURCE_MAPS=true
+DEBUG_HOT_RELOAD=false
+DEBUG_INSPECTOR=true
+
+# 에러 추적 설정
+ERROR_TRACKING_ENABLED=true
+ERROR_TRACKING_MAX_ERRORS=1000
+ERROR_TRACKING_PERFORMANCE=true
+ERROR_TRACKING_SUGGESTIONS=true
+ERROR_TRACKING_EXPORT_ON_EXIT=true
+
+# 성능 모니터링 설정
+PERF_TRACK_MEMORY=true
+PERF_TRACK_CPU=true
+PERF_TRACK_FRAME_TIME=true
+PERF_TRACK_NETWORK=false
+PERF_MEMORY_THRESHOLD=0.8      # 80%
+PERF_CPU_THRESHOLD=0.9         # 90%
+PERF_FRAME_TIME_THRESHOLD=16.67 # 60fps
+
+# 콘솔 표시 설정
+CONSOLE_SHOW_TIMESTAMPS=true
+CONSOLE_SHOW_CATEGORIES=true
+CONSOLE_SHOW_PERFORMANCE=true
+CONSOLE_GROUP_LOGS=true
+```
+
+#### 디버깅 설정 파일
+
+`debug.config.json` 파일을 통해 디버깅 옵션을 추가로 조정할 수 있습니다. 환경 변수가 우선적으로 적용됩니다.
 
 ### 일렉트론 IDE 사용법
 
@@ -107,15 +189,15 @@ run-ide.bat
 
 ```
 g-engine/
-├── src/                    # 소스 코드
+├── src/                    # 소스 코드 (ESM 모듈)
 │   ├── core/              # 핵심 엔진 컴포넌트
 │   ├── input/             # 입력 처리 시스템
 │   ├── math/              # 수학 유틸리티
 │   ├── physics/           # 물리 엔진
 │   └── simple/            # 예제 및 테스트
-├── electron/              # 일렉트론 IDE
-│   ├── main.js            # 메인 프로세스
-│   ├── preload.js         # 프리로드 스크립트
+├── electron/              # 일렉트론 IDE (ESM 환경)
+│   ├── main.mjs           # 메인 프로세스 (ESM)
+│   ├── preload.mjs        # 프리로드 스크립트 (ESM)
 │   ├── renderer.js        # 렌더러 프로세스
 │   ├── index.html         # IDE UI
 │   ├── styles.css         # IDE 스타일
@@ -123,8 +205,11 @@ g-engine/
 ├── dist/                  # 빌드된 파일
 ├── examples/              # 예제 게임
 ├── docs/                  # 문서
-└── package.json           # 프로젝트 설정
+├── package.json           # 프로젝트 설정 (ESM 모듈)
+└── tsconfig.json          # TypeScript 설정 (ESM 모듈)
 ```
+
+**모듈 시스템**: G-Engine은 ES Modules (ESM) 환경에서 실행됩니다. 모든 import/export 구문에 `.js` 확장자를 사용하며, Electron은 `.mjs` 확장자를 사용하여 ESM을 지원합니다.
 
 ## 🔧 빌드 및 배포
 
@@ -136,6 +221,9 @@ yarn build
 
 # 일렉트론 앱 빌드
 yarn build:electron
+
+# 일렉트론 개발 모드 실행
+yarn dev:electron
 
 # 웹 버전 빌드
 yarn build:web

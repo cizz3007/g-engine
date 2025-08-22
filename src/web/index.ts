@@ -1,10 +1,10 @@
 // Web 환경용 G-Engine 엔트리 포인트
 
-import { LayerSystem } from '../core/LayerSystem';
+import { IEvent } from '../core/EventManager';
 import { GameObject } from '../core/GameObject';
+import { LayerSystem } from '../core/LayerSystem';
 import { Transform } from '../core/Transform';
 import { Vector2 } from '../math/Vector2';
-import { IEvent } from '../core/EventManager';
 
 // 테스트용 게임 오브젝트 클래스
 class TestGameObject extends GameObject {

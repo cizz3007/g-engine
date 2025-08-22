@@ -1,11 +1,14 @@
-import { GameLoop } from './GameLoop';
-import { ResourceManager } from './ResourceManager';
-import { SceneManager } from './SceneManager';
-import { InputManager } from './InputManager';
-import { AudioManager } from './AudioManager';
-import { Renderer } from './Renderer';
-import { PerformanceMonitor } from './PerformanceMonitor';
-import { LayerSystem } from './LayerSystem';
+import { AudioManager } from './AudioManager.js';
+import { DebugManager } from './DebugManager.js';
+import { ErrorTracker } from './ErrorTracker.js';
+import { GameLoop } from './GameLoop.js';
+import { InputManager } from './InputManager.js';
+import { LayerSystem } from './LayerSystem.js';
+import { Logger } from './Logger.js';
+import { PerformanceMonitor } from './PerformanceMonitor.js';
+import { Renderer } from './Renderer.js';
+import { ResourceManager } from './ResourceManager.js';
+import { SceneManager } from './SceneManager.js';
 
 /**
  * G-Engine의 핵심 클래스
@@ -25,12 +28,18 @@ export class Engine {
   private performanceMonitor!: PerformanceMonitor;
   private layerSystem!: LayerSystem;
 
+  // 디버깅 시스템
+  private logger!: Logger;
+  private errorTracker!: ErrorTracker;
+  private debugManager!: DebugManager;
+
   // 엔진 상태
   private isRunning: boolean = false;
   private isPaused: boolean = false;
   private targetFPS: number = 60;
   private deltaTime: number = 0;
   private lastFrameTime: number = 0;
+  private startTime: number = Date.now();
 
   // 성능 최적화 설정
   private maxFrameTime: number = 1000 / 30; // 최소 30 FPS 보장
@@ -50,51 +59,109 @@ export class Engine {
    * 모든 핵심 시스템을 초기화
    */
   private initializeSystems(): void {
-    this.performanceMonitor = new PerformanceMonitor();
-    this.resourceManager = new ResourceManager();
-    this.sceneManager = new SceneManager();
-    this.inputManager = new InputManager();
-    this.audioManager = new AudioManager();
-    this.renderer = new Renderer();
-    this.layerSystem = LayerSystem.getInstance();
-    this.gameLoop = new GameLoop(
-      this.update.bind(this),
-      this.render.bind(this)
-    );
+    try {
+      // 디버깅 시스템 초기화
+      this.debugManager = DebugManager.getInstance();
+      this.logger = Logger.getInstance();
+      this.errorTracker = ErrorTracker.getInstance();
 
-    // 성능 모니터링 시작
-    this.performanceMonitor.start();
+      // 성능 모니터와 연결
+      this.performanceMonitor = new PerformanceMonitor();
+      this.logger.setPerformanceMonitor(this.performanceMonitor);
+      this.errorTracker.setPerformanceMonitor(this.performanceMonitor);
+
+      // 핵심 시스템들 초기화
+      this.resourceManager = new ResourceManager();
+      this.sceneManager = new SceneManager();
+      this.inputManager = new InputManager();
+      this.audioManager = new AudioManager();
+      this.renderer = new Renderer();
+      this.layerSystem = LayerSystem.getInstance();
+      this.gameLoop = new GameLoop(
+        this.update.bind(this),
+        this.render.bind(this)
+      );
+
+      // 디버깅 시스템 시작
+      this.debugManager.initialize();
+      this.performanceMonitor.start();
+
+      this.logger.info('engine', 'All systems initialized successfully');
+    } catch (error) {
+      console.error('Failed to initialize systems:', error);
+      if (this.errorTracker) {
+        this.errorTracker.trackError(
+          'engine',
+          'initializeSystems',
+          error as Error,
+          [],
+          'Engine'
+        );
+      }
+    }
   }
 
   /**
    * 엔진 시작
    */
   public start(): void {
-    if (this.isRunning) {
-      console.warn('Engine is already running');
-      return;
+    try {
+      if (this.isRunning) {
+        this.logger.warn('engine', 'Engine is already running');
+        return;
+      }
+
+      this.isRunning = true;
+      this.lastFrameTime = performance.now();
+
+      this.logger.info('engine', 'G-Engine started successfully');
+      this.gameLoop.start(this.targetFPS);
+    } catch (error) {
+      this.logger.error(
+        'engine',
+        'Failed to start engine',
+        { isRunning: this.isRunning },
+        error as Error
+      );
+      this.errorTracker.trackError(
+        'engine',
+        'start',
+        error as Error,
+        [],
+        'Engine'
+      );
     }
-
-    this.isRunning = true;
-    this.lastFrameTime = performance.now();
-
-    console.log('🚀 G-Engine started successfully!');
-    this.gameLoop.start(this.targetFPS);
   }
 
   /**
    * 엔진 정지
    */
   public stop(): void {
-    if (!this.isRunning) {
-      return;
+    try {
+      if (!this.isRunning) {
+        return;
+      }
+
+      this.isRunning = false;
+      this.gameLoop.stop();
+      this.performanceMonitor.stop();
+
+      this.logger.info('engine', 'G-Engine stopped');
+    } catch (error) {
+      this.logger.error(
+        'engine',
+        'Failed to stop engine',
+        { isRunning: this.isRunning },
+        error as Error
+      );
+      this.errorTracker.trackError(
+        'engine',
+        'stop',
+        error as Error,
+        [],
+        'Engine'
+      );
     }
-
-    this.isRunning = false;
-    this.gameLoop.stop();
-    this.performanceMonitor.stop();
-
-    console.log('🛑 G-Engine stopped');
   }
 
   /**
@@ -234,5 +301,117 @@ export class Engine {
   }
   public isEnginePaused(): boolean {
     return this.isPaused;
+  }
+
+  // 디버깅 관련 메서드들
+  /**
+   * 디버그 정보 반환
+   */
+  public getDebugInfo(): any {
+    return {
+      engine: {
+        isRunning: this.isRunning,
+        isPaused: this.isPaused,
+        targetFPS: this.targetFPS,
+        deltaTime: this.deltaTime,
+      },
+      debug: this.debugManager.getDebugInfo(),
+      logger: this.logger.getStats(),
+      errors: this.errorTracker.getErrorStats(),
+      performance: this.performanceMonitor.getStats(),
+    };
+  }
+
+  /**
+   * 디버그 리포트 생성
+   */
+  public createDebugReport(): any {
+    return {
+      timestamp: new Date().toISOString(),
+      engine: this.getDebugInfo(),
+      debugReport: this.debugManager.createDebugReport(),
+      logs: this.logger.exportLogs(),
+      errors: this.errorTracker.exportErrors(),
+    };
+  }
+
+  /**
+   * 로그 내보내기
+   */
+  public exportLogs(): string {
+    return this.logger.exportLogs();
+  }
+
+  /**
+   * 에러 내보내기
+   */
+  public exportErrors(): string {
+    return this.errorTracker.exportErrors();
+  }
+
+  /**
+   * 디버그 설정 변경
+   */
+  public setDebugConfig(config: any): void {
+    this.debugManager.setConfig(config);
+  }
+
+  /**
+   * 로그 레벨 설정
+   */
+  public setLogLevel(level: number): void {
+    this.logger.setConfig({ level });
+  }
+
+  /**
+   * 에러 추적 활성화/비활성화
+   */
+  public setErrorTracking(enabled: boolean): void {
+    this.debugManager.setConfig({
+      features: {
+        errorTracking: enabled,
+        logging: this.debugManager.getConfig().features.logging,
+        performanceMonitoring:
+          this.debugManager.getConfig().features.performanceMonitoring,
+        stackTraces: this.debugManager.getConfig().features.stackTraces,
+        sourceMaps: this.debugManager.getConfig().features.sourceMaps,
+        hotReload: this.debugManager.getConfig().features.hotReload,
+        inspector: this.debugManager.getConfig().features.inspector,
+      },
+    });
+  }
+
+  /**
+   * 성능 모니터링 활성화/비활성화
+   */
+  public setPerformanceMonitoring(enabled: boolean): void {
+    this.debugManager.setConfig({
+      features: {
+        performanceMonitoring: enabled,
+        logging: this.debugManager.getConfig().features.logging,
+        errorTracking: this.debugManager.getConfig().features.errorTracking,
+        stackTraces: this.debugManager.getConfig().features.stackTraces,
+        sourceMaps: this.debugManager.getConfig().features.sourceMaps,
+        hotReload: this.debugManager.getConfig().features.hotReload,
+        inspector: this.debugManager.getConfig().features.inspector,
+      },
+    });
+  }
+
+  /**
+   * 디버그 통계 반환
+   */
+  public getDebugStats(): any {
+    return {
+      engine: {
+        uptime: Date.now() - this.startTime,
+        isRunning: this.isRunning,
+        isPaused: this.isPaused,
+      },
+      debug: this.debugManager.getStats(),
+      logger: this.logger.getStats(),
+      errors: this.errorTracker.getErrorStats(),
+      performance: this.performanceMonitor.getStats(),
+    };
   }
 }

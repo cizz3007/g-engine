@@ -1,6 +1,6 @@
-import { LayerSystem, Layer, LayerType } from '../core/LayerSystem';
-import { GameObject } from '../core/GameObject';
 import { EventManager, EventType, IEventListener } from '../core/EventManager';
+import { GameObject } from '../core/GameObject';
+import { LayerSystem, Layer, LayerType } from '../core/LayerSystem';
 import { Vector2 } from '../math/Vector2';
 
 /**

@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer } = require('electron');
+import { contextBridge, ipcRenderer } from 'electron';
 
 // 렌더러 프로세스에서 사용할 수 있는 API 노출
 contextBridge.exposeInMainWorld('electronAPI', {

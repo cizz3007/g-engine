@@ -1,5 +1,6 @@
-import { Vector2 } from '../math/Vector2';
 import { EventManager, EventType, IEvent } from '../core/EventManager';
+import { Vector2 } from '../math/Vector2';
+
 import {
   KeyCode,
   MouseButton,

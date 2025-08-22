@@ -1,5 +1,5 @@
-import { GameObject } from './GameObject';
 import { Component } from './Component';
+import { GameObject } from './GameObject';
 
 /**
  * 씬 관리 시스템

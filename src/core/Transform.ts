@@ -1,5 +1,6 @@
-import { Component } from './Component';
 import { Vector2 } from '../math/Vector2';
+
+import { Component } from './Component';
 
 /**
  * Transform 컴포넌트

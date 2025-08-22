@@ -1,6 +1,6 @@
 import { Engine } from '../core/Engine';
-import { Layer, LayerType } from '../core/LayerSystem';
 import { GameObject } from '../core/GameObject';
+import { Layer, LayerType } from '../core/LayerSystem';
 
 /**
  * 간단한 테스트용 게임 오브젝트
