@@ -2,16 +2,17 @@
   "name": "g-engine",
   "version": "0.1.0",
   "description": "A high-performance game engine built with Node.js, TypeScript, and WebAssembly",
-  "main": "dist/index.js",
+  "main": "electron/main.js",
   "types": "dist/index.d.ts",
   "packageManager": "yarn@1.22.22",
-  "type": "module",
   "scripts": {
     "build": "yarn tsc --project tsconfig.build.json",
     "build:lib": "yarn vite build",
     "build:web": "yarn vite build --config vite.web.config.ts",
+    "build:electron": "yarn build && yarn electron-builder",
     "dev": "yarn ts-node src/simple/index.ts",
     "dev:web": "yarn vite --config vite.web.config.ts",
+    "dev:electron": "yarn build && npx electron .",
     "preview:web": "yarn vite preview --config vite.web.config.ts",
     "test": "yarn ts-node src/simple/index.ts",
     "test:full": "yarn ts-node src/index.ts",
@@ -37,16 +38,21 @@
     "typescript",
     "wasm",
     "performance",
-    "optimization"
+    "optimization",
+    "electron",
+    "ide"
   ],
   "author": "Your Name",
   "license": "MIT",
   "devDependencies": {
+    "electron": "37.3.1",
+    "electron-builder": "26.0.12",
     "@types/jest": "^29.0.0",
     "@types/node": "^24.3.0",
     "@typescript-eslint/eslint-plugin": "^8.40.0",
     "@typescript-eslint/parser": "^8.40.0",
     "@vitejs/plugin-react": "^5.0.1",
+    "vitest": "3.2.4",
     "eslint": "9.33.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
@@ -62,5 +68,26 @@
   },
   "dependencies": {
     "gl-matrix": "^3.4.0"
+  },
+  "build": {
+    "appId": "com.g-engine.ide",
+    "productName": "G-Engine IDE",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "!node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
   }
 }

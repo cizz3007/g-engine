@@ -1,0 +1,10 @@
+---
+description: Comprehensive best practices and coding standards for This projects. Covers code organization, performance, security, testing, and common pitfalls to ensure maintainable, efficient, and robust game development.
+globs:
+alwaysApply: true
+---
+
+- When need to use a JavaScript package manager, **use Yarn**.
+- When use a JavaScript, If you expect the computation to become complex, consider using a **Worker API**.[https://developer.mozilla.org/ko/docs/Web/API/Worker](https://developer.mozilla.org/ko/docs/Web/API/Worker)
+- When building a UI, always use the **shadcn** library. For instructions, refer to the official site: [https://ui.shadcn.com/docs](https://ui.shadcn.com/docs)
+- When writing test files, always use **Vitest**. For instructions, refer to the official site: (https://vitest.dev/guide)

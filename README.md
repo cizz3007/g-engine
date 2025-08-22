@@ -1,268 +1,225 @@
-# 🎮 G-Engine
+# G-Engine
 
-**고성능 게임 엔진** - Node.js, TypeScript, WebAssembly로 구축된 최적화 중심의 게임 개발 플랫폼
+고성능 게임 엔진을 위한 통합 개발 환경(IDE)입니다. Node.js, TypeScript, WebAssembly를 기반으로 구축되었으며, 일렉트론을 통해 크로스 플랫폼 데스크톱 애플리케이션으로 제공됩니다.
 
-## ✨ 특징
+## ✨ 주요 기능
 
-- 🚀 **GameMaker 스타일 아키텍처**: 친숙한 게임 개발 패러다임
-- ⚡ **성능 최적화**: CPU와 메모리 사용률을 지속적으로 모니터링하고 최적화
-- 🧩 **컴포넌트 기반 시스템**: 모듈화되고 재사용 가능한 게임 로직
-- 📊 **실시간 성능 모니터링**: FPS, 메모리, CPU 사용률 추적
-- 🔄 **객체 풀링**: 메모리 할당 최소화로 가비지 컬렉션 부하 감소
-- 🎯 **TypeScript 지원**: 타입 안전성과 개발자 경험 향상
-- 🌐 **WebAssembly 준비**: 향후 성능 향상을 위한 WASM 통합 준비
-
-## 🏗️ 현재 구현 상태
-
-### ✅ 완성된 시스템
-
-- **Engine**: 게임 엔진의 메인 컨트롤러
-- **GameLoop**: 고성능 게임 루프 (고정/가변 시간 스텝 지원)
-- **GameObject**: 게임 오브젝트의 기본 클래스
-- **Component**: 재사용 가능한 기능 모듈
-- **Transform**: 위치, 회전, 크기 관리
-- **PerformanceMonitor**: 실시간 성능 추적 및 최적화 제안
-- **SceneManager**: 씬과 게임 오브젝트 관리
-- **InputManager**: 키보드, 마우스, 터치 입력 관리
-- **AudioManager**: 오디오 재생 및 관리
-- **Renderer**: 2D 렌더링 시스템
-- **ResourceManager**: 리소스 로딩 및 관리
-- **Vector2**: 고성능 2D 벡터 수학
-
-### 🔄 개발 중인 시스템
-
-- **WebAssembly 통합**: 성능 향상을 위한 WASM 모듈
+### 🎮 게임 엔진
+- **고성능 렌더링**: WebGL 기반 렌더링 시스템
 - **물리 엔진**: 충돌 감지 및 물리 시뮬레이션
-- **파티클 시스템**: 시각적 효과 시스템
-- **UI 시스템**: 사용자 인터페이스 관리
+- **오디오 시스템**: 3D 공간 오디오 지원
+- **입력 관리**: 키보드, 마우스, 게임패드 지원
+- **이벤트 시스템**: 효율적인 이벤트 처리
+- **계층 시스템**: 게임 객체 계층 구조 관리
 
-## 🚀 시작하기
+### 🖥️ 통합 개발 환경 (IDE)
+- **코드 에디터**: TypeScript/JavaScript 코드 편집
+- **프로젝트 관리**: 프로젝트 생성, 열기, 저장
+- **실시간 미리보기**: 게임 실행 및 디버깅
+- **콘솔 시스템**: 로그 및 오류 출력
+- **크로스 플랫폼**: Windows, macOS, Linux 지원
 
-### 빌드 도구
+## 🚀 빠른 시작
 
-G-Engine은 **Turbo**를 사용하여 고성능 빌드 파이프라인을 제공합니다.
-
-```bash
-# Turbo를 사용한 빌드
-yarn turbo:build          # 전체 빌드
-yarn turbo:build:lib      # 라이브러리 빌드
-yarn turbo:build:web      # 웹 빌드
-
-# 코드 품질 검사
-yarn turbo:lint           # ESLint 실행
-yarn turbo:format         # Prettier 포맷팅
-yarn turbo:format:check   # Prettier 체크
-yarn turbo:type-check     # TypeScript 타입 검사
-
-# 테스트
-yarn turbo:test           # 테스트 실행
-```
+### 필수 요구사항
+- Node.js 18+ 
+- Yarn 패키지 매니저
+- TypeScript 컴파일러
 
 ### 설치
-
 ```bash
 # 저장소 클론
-git clone <repository-url>
+git clone https://github.com/your-username/g-engine.git
 cd g-engine
 
 # 의존성 설치
 yarn install
 
-# 간단한 테스트 실행
-yarn test
-
-# 개발 모드 실행
-yarn dev
+# 프로젝트 빌드
+yarn build
 ```
 
-### 기본 사용법
+### 개발 모드 실행
+```bash
+# 웹 버전 실행
+yarn dev:web
 
-```typescript
-import { SimpleEngine, SimpleGameObject } from './src/simple';
+# 일렉트론 IDE 실행
+yarn dev:electron
 
-// 엔진 생성 및 시작
-const engine = new SimpleEngine();
-engine.start();
+# 또는 배치 파일 사용 (Windows)
+run-ide.bat
 
-// 게임 오브젝트 생성
-const player = new SimpleGameObject('Player', 100, 100);
-const enemy = new SimpleGameObject('Enemy', 200, 150);
+# 또는 셸 스크립트 사용 (Linux/macOS)
+./run-ide.sh
+```
 
-// 오브젝트 이동
-player.move(10, 5);
-enemy.move(-5, 10);
+## 🛠️ 사용법
 
-// 상태 확인
-console.log(`플레이어 위치: (${player.getPosition().x}, ${player.getPosition().y})`);
+### 일렉트론 IDE 사용법
 
-// 엔진 정지
-engine.stop();
+#### 1. 새 프로젝트 생성
+- `Ctrl+N` 또는 "파일 > 새 프로젝트" 메뉴 사용
+- 프로젝트 이름과 저장 경로 지정
+- 기본 게임 템플릿 선택
+
+#### 2. 프로젝트 열기
+- `Ctrl+O` 또는 "파일 > 프로젝트 열기" 메뉴 사용
+- 기존 프로젝트 폴더 선택
+
+#### 3. 코드 편집
+- 중앙 코드 에디터에서 TypeScript/JavaScript 코드 작성
+- G-Engine API 사용하여 게임 로직 구현
+- 실시간 문법 검사 및 자동 완성
+
+#### 4. 게임 실행
+- `F5` 키 또는 "게임 > 게임 실행" 메뉴 사용
+- 게임 뷰에서 실시간 게임 실행 확인
+- `Shift+F5`로 게임 중지
+
+#### 5. 프로젝트 저장
+- `Ctrl+S` 또는 "파일 > 프로젝트 저장" 메뉴 사용
+- 자동 저장 기능 지원
+
+### 키보드 단축키
+| 기능 | Windows/Linux | macOS |
+|------|---------------|-------|
+| 새 프로젝트 | `Ctrl+N` | `Cmd+N` |
+| 프로젝트 열기 | `Ctrl+O` | `Cmd+O` |
+| 프로젝트 저장 | `Ctrl+S` | `Cmd+S` |
+| 게임 실행 | `F5` | `F5` |
+| 게임 중지 | `Shift+F5` | `Shift+F5` |
+| 설정 | `Ctrl+,` | `Cmd+,` |
+| 앱 종료 | `Ctrl+Q` | `Cmd+Q` |
+
+## 🏗️ 프로젝트 구조
+
+```
+g-engine/
+├── src/                    # 소스 코드
+│   ├── core/              # 핵심 엔진 컴포넌트
+│   ├── input/             # 입력 처리 시스템
+│   ├── math/              # 수학 유틸리티
+│   ├── physics/           # 물리 엔진
+│   └── simple/            # 예제 및 테스트
+├── electron/              # 일렉트론 IDE
+│   ├── main.js            # 메인 프로세스
+│   ├── preload.js         # 프리로드 스크립트
+│   ├── renderer.js        # 렌더러 프로세스
+│   ├── index.html         # IDE UI
+│   ├── styles.css         # IDE 스타일
+│   └── assets/            # 아이콘 및 리소스
+├── dist/                  # 빌드된 파일
+├── examples/              # 예제 게임
+├── docs/                  # 문서
+└── package.json           # 프로젝트 설정
+```
+
+## 🔧 빌드 및 배포
+
+### 개발 빌드
+```bash
+# TypeScript 컴파일
+yarn build
+
+# 일렉트론 앱 빌드
+yarn build:electron
+
+# 웹 버전 빌드
+yarn build:web
+```
+
+### 배포용 빌드
+```bash
+# 일렉트론 앱 패키징
+yarn build:electron
+
+# 생성된 파일: dist-electron/ 폴더
+```
+
+### 빌드 설정
+`package.json`의 `build` 섹션에서 다음 설정을 조정할 수 있습니다:
+- `appId`: 애플리케이션 식별자
+- `productName`: 제품 이름
+- `directories.output`: 출력 디렉토리
+- `files`: 포함할 파일 목록
+- 플랫폼별 설정 (Windows, macOS, Linux)
+
+## 🧪 테스트
+
+```bash
+# 단위 테스트 실행
+yarn test
+
+# 전체 테스트 실행
+yarn test:full
+
+# 벤치마크 실행
+yarn benchmark
 ```
 
 ## 📚 API 문서
 
-### SimpleEngine
+### 핵심 클래스
 
-현재 구현된 간단한 게임 엔진입니다.
-
+#### Engine
+게임 엔진의 메인 클래스입니다.
 ```typescript
-class SimpleEngine {
-  start(): void; // 엔진 시작
-  stop(): void; // 엔진 정지
-  getStatus(): string; // 현재 상태 반환
-}
+import { Engine } from 'g-engine';
+
+const engine = new Engine();
+engine.start();
+engine.stop();
 ```
 
-### SimpleGameObject
-
-기본 게임 오브젝트 클래스입니다.
-
+#### GameObject
+게임 내 모든 객체의 기본 클래스입니다.
 ```typescript
-class SimpleGameObject {
-  constructor(name: string, x?: number, y?: number);
-  move(dx: number, dy: number): void; // 이동
-  getPosition(): { x: number; y: number }; // 위치 반환
-}
+import { GameObject, Transform } from 'g-engine';
+
+const player = new GameObject('Player');
+player.addComponent(new Transform());
 ```
 
-## 🎯 GameMaker 호환성
-
-G-Engine은 GameMaker의 핵심 개념들을 TypeScript로 구현했습니다:
-
-| GameMaker  | G-Engine   | 설명                      |
-| ---------- | ---------- | ------------------------- |
-| Instance   | GameObject | 게임 오브젝트의 기본 단위 |
-| Behavior   | Component  | 재사용 가능한 기능 모듈   |
-| Step Event | update()   | 매 프레임 실행되는 로직   |
-| Draw Event | render()   | 렌더링 로직               |
-| Variables  | Properties | 오브젝트 속성             |
-| Functions  | Methods    | 오브젝트 메서드           |
-
-## 🔧 개발 가이드
-
-### 새로운 컴포넌트 생성
-
+#### Transform
+게임 객체의 위치, 회전, 크기를 관리합니다.
 ```typescript
-import { Component } from './core/Component';
+import { Transform, Vector2 } from 'g-engine';
 
-export class PlayerController extends Component {
-  protected onUpdate(deltaTime: number): void {
-    // 플레이어 입력 처리
-    if (this.gameObject) {
-      const transform = this.gameObject.transform;
-      // 이동 로직 구현
-    }
-  }
-}
+const transform = new Transform();
+transform.position = new Vector2(100, 100);
+transform.scale = new Vector2(2, 2);
 ```
-
-### 성능 최적화 팁
-
-1. **객체 풀링 사용**: 자주 생성/파괴되는 오브젝트에 적용
-2. **업데이트 간격 조정**: 필요에 따라 업데이트 빈도 조절
-3. **더티 플래그 활용**: 변경된 오브젝트만 업데이트
-4. **공간 분할**: 대량의 오브젝트를 효율적으로 관리
-
-## 📊 성능 벤치마크
-
-```bash
-npm run benchmark
-```
-
-벤치마크 결과는 다음을 측정합니다:
-
-- FPS (프레임률)
-- 메모리 사용량
-- CPU 사용률
-- 렌더링 성능
-- 업데이트 성능
 
 ## 🐛 문제 해결
 
-### 일반적인 문제들
+### 일반적인 문제
 
-1. **FPS가 낮음**: `setUpdateInterval()` 사용하여 업데이트 빈도 조절
-2. **메모리 사용량 높음**: 객체 풀링 및 가비지 컬렉션 최적화
-3. **렌더링 지연**: 더티 플래그 시스템 활용
+#### 1. 일렉트론 IDE가 실행되지 않음
+- `yarn build` 명령으로 먼저 프로젝트를 빌드하세요
+- Node.js 버전이 18 이상인지 확인하세요
+- 의존성이 올바르게 설치되었는지 확인하세요
+
+#### 2. 게임 엔진 로드 실패
+- `dist/` 폴더에 빌드된 파일이 있는지 확인하세요
+- TypeScript 컴파일 오류가 없는지 확인하세요
+
+#### 3. 모듈 로드 오류
+- `package.json`의 `main` 필드가 올바른지 확인하세요
+- ES 모듈과 CommonJS 모듈 호환성 문제일 수 있습니다
 
 ### 디버깅
-
-```typescript
-// 성능 통계 확인
-const stats = engine.getPerformanceStats();
-console.log(stats);
-
-// 최적화 제안 받기
-const suggestions = engine.getPerformanceMonitor().getOptimizationSuggestions();
-console.log(suggestions);
-```
-
-## 📋 사용 가능한 스크립트
-
-```bash
-# 기본 빌드
-yarn build                # TypeScript 컴파일 + 타입 선언 파일 생성
-yarn build:lib            # Vite를 사용한 라이브러리 빌드 (ES, UMD, CJS)
-yarn build:web            # Vite를 사용한 웹 빌드
-
-# 개발 서버
-yarn dev                  # Node.js 개발 서버
-yarn dev:web              # Vite 웹 개발 서버
-yarn preview:web          # 웹 빌드 미리보기
-
-# 테스트 및 벤치마크
-yarn test                 # 기본 테스트
-yarn test:full            # 전체 시스템 테스트
-yarn benchmark            # 성능 벤치마크
-
-# 코드 품질
-yarn lint                 # ESLint 실행
-yarn lint:fix             # ESLint 자동 수정
-yarn format               # Prettier 포맷팅
-yarn format:check         # Prettier 체크
-yarn type-check           # TypeScript 타입 검사
-
-# 유틸리티
-yarn clean                # 빌드 파일 정리
-```
-
-## 🚧 개발 로드맵
-
-### Phase 1: 기본 시스템 ✅
-
-- [x] 엔진 코어
-- [x] 게임 루프
-- [x] 오브젝트 시스템
-- [x] 컴포넌트 시스템
-- [x] Transform 시스템
-
-### Phase 2: 렌더링 및 입력 🔄
-
-- [x] 2D 렌더러
-- [x] 입력 관리
-- [x] 씬 관리
-- [x] 리소스 관리
-
-### Phase 3: 고급 기능 📋
-
-- [ ] 물리 엔진
-- [ ] 파티클 시스템
-- [ ] UI 시스템
-- [ ] 네트워킹
-
-### Phase 4: 최적화 및 WASM 📋
-
-- [ ] WebAssembly 통합
-- [ ] 고급 성능 최적화
-- [ ] 멀티스레딩 지원
+- 개발자 도구를 열어 콘솔 오류를 확인하세요
+- `yarn dev:electron` 명령으로 개발 모드에서 실행하세요
+- 일렉트론 로그를 확인하세요
 
 ## 🤝 기여하기
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+1. 이 저장소를 포크하세요
+2. 기능 브랜치를 생성하세요 (`git checkout -b feature/amazing-feature`)
+3. 변경사항을 커밋하세요 (`git commit -m 'Add amazing feature'`)
+4. 브랜치에 푸시하세요 (`git push origin feature/amazing-feature`)
+5. Pull Request를 생성하세요
 
 ## 📄 라이선스
 
@@ -270,12 +227,15 @@ yarn clean                # 빌드 파일 정리
 
 ## 🙏 감사의 말
 
-- GameMaker Studio의 영감을 주신 YoYo Games
-- TypeScript 팀의 훌륭한 언어 지원
-- WebAssembly 커뮤니티의 혁신적인 기술
+- [Electron](https://electronjs.org/) - 크로스 플랫폼 데스크톱 앱 프레임워크
+- [TypeScript](https://www.typescriptlang.org/) - 타입 안전한 JavaScript
+- [WebAssembly](https://webassembly.org/) - 고성능 웹 애플리케이션
+- [Node.js](https://nodejs.org/) - JavaScript 런타임
+
+## 📞 지원
+
+문제가 있거나 질문이 있으시면 [Issues](https://github.com/your-username/g-engine/issues) 페이지에 문의해 주세요.
 
 ---
 
-**G-Engine**으로 멋진 게임을 만들어보세요! 🎮✨
-
-> 💡 **참고**: 현재는 기본 구조만 구현되어 있습니다. 완전한 기능을 원한다면 `npm run test:full`을 실행하여 전체 시스템을 테스트해보세요!
+**G-Engine IDE**로 멋진 게임을 만들어보세요! 🎮✨

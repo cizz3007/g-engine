@@ -1,0 +1,7 @@
+---
+description: project's GitHub repository
+globs:
+alwaysApply: true
+---
+
+- project repository [https://github.com/cizz3007/g-engine.git](https://github.com/cizz3007/g-engine.git)
