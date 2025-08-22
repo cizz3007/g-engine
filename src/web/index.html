@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>G-Engine - 게임 엔진</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #1a1a1a;
+        color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+      }
+
+      #gameCanvas {
+        display: block;
+        margin: 0 auto;
+        border: 1px solid #333;
+        background-color: #000;
+      }
+
+      .ui-overlay {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 10px;
+        border-radius: 5px;
+        font-size: 14px;
+        pointer-events: none;
+      }
+
+      .fps-counter {
+        color: #00ff00;
+      }
+
+      .layer-info {
+        color: #00aaff;
+        margin-top: 5px;
+      }
+
+      .controls {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 10px;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="gameCanvas" width="1024" height="768"></canvas>
+
+    <div class="ui-overlay">
+      <div class="fps-counter">FPS: <span id="fpsCounter">0</span></div>
+      <div class="layer-info">레이어: <span id="layerCount">0</span></div>
+      <div class="layer-info">오브젝트: <span id="objectCount">0</span></div>
+    </div>
+
+    <div class="controls">
+      <div>🎮 G-Engine 게임 엔진 데모</div>
+      <div>WASD: 이동 | 마우스: 상호작용 | Space: 액션</div>
+    </div>
+  </body>
+</html>
