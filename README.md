@@ -12,6 +12,7 @@
 - **입력 관리**: 키보드, 마우스, 게임패드 지원
 - **이벤트 시스템**: 효율적인 이벤트 처리
 - **계층 시스템**: 게임 객체 계층 구조 관리
+- **카메라 시스템**: 게임 오브젝트 추적, 줌, 회전, 흔들림 효과
 
 ### 🖥️ 통합 개발 환경 (IDE)
 
@@ -60,6 +61,53 @@ run-ide.bat
 ```
 
 ## 🛠️ 사용법
+
+### 🎥 카메라 시스템
+
+G-Engine은 강력한 카메라 시스템을 제공하여 게임의 시각적 경험을 향상시킵니다.
+
+#### 주요 기능
+
+- **오브젝트 추적**: 게임 오브젝트를 자동으로 따라가는 카메라
+- **부드러운 추적**: 자연스러운 카메라 움직임과 부드러운 추적
+- **줌 기능**: 확대/축소를 통한 다양한 시점 제공
+- **회전**: 카메라 회전을 통한 역동적인 시각 효과
+- **흔들림 효과**: 충돌이나 폭발 등의 상황에서 카메라 흔들림
+- **경계 제한**: 카메라가 특정 영역을 벗어나지 않도록 제한
+- **다중 카메라**: 여러 카메라 간의 부드러운 전환
+
+#### 사용 예제
+
+```typescript
+import { Camera, CameraManager, GameObject, Vector2 } from 'g-engine';
+
+// 카메라 생성
+const camera = new Camera();
+camera.viewportWidth = 800;
+camera.viewportHeight = 600;
+
+// 플레이어 오브젝트 추적
+const player = new GameObject('Player');
+camera.setTarget(player, new Vector2(0, -50)); // 플레이어 위쪽에 위치
+
+// 카메라 효과
+camera.zoomIn(1.5); // 줌 인
+camera.rotate(Math.PI / 4); // 45도 회전
+camera.startShake(10, 1.0); // 흔들림 효과
+
+// 카메라 매니저를 통한 다중 카메라 관리
+const cameraManager = new CameraManager(eventManager);
+cameraManager.addCamera('main', camera);
+cameraManager.transitionToCamera('main', 1.0); // 부드러운 전환
+```
+
+#### 카메라 설정
+
+- **뷰포트 크기**: 화면 해상도 설정
+- **줌 범위**: 최소/최대 줌 레벨 제한
+- **추적 속도**: 타겟을 따라가는 속도 조절
+- **부드러운 추적**: 즉시 추적 또는 부드러운 추적 선택
+- **경계 설정**: 카메라가 이동할 수 있는 영역 제한
 
 ### 🐛 디버깅 시스템
 

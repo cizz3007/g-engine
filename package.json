@@ -6,6 +6,7 @@
   "main": "electron/main.mjs",
   "types": "dist/index.d.ts",
   "packageManager": "yarn@1.22.22",
+  "sideEffects": false,
   "scripts": {
     "build": "yarn tsc --project tsconfig.build.json",
     "build:lib": "yarn vite build",

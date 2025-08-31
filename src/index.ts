@@ -16,6 +16,8 @@ export { GameObject } from './core/GameObject.js';
 export { PerformanceMonitor } from './core/PerformanceMonitor.js';
 export { Transform } from './core/Transform.js';
 export { Vector2 } from './math/Vector2.js';
+export { Camera } from './core/Camera.js';
+export { CameraManager } from './core/CameraManager.js';
 
 // 디버깅 시스템 내보내기
 export { DebugManager, debugManager } from './core/DebugManager.js';

@@ -102,6 +102,39 @@ export class EventManager {
   }
 
   /**
+   * 문자열 기반 이벤트 리스너 등록 (간편한 사용을 위한 메서드)
+   * @param eventName 이벤트 이름
+   * @param callback 콜백 함수
+   */
+  public on(eventName: string, callback: (data?: any) => void): void {
+    const listener: IEventListener = {
+      onEvent: (event: IEvent) => {
+        if (event.type === EventType.CUSTOM && event.data?.name === eventName) {
+          callback(event.data);
+        }
+      }
+    };
+    
+    this.addEventListener(EventType.CUSTOM, listener);
+  }
+
+  /**
+   * 문자열 기반 이벤트 발생 (간편한 사용을 위한 메서드)
+   * @param eventName 이벤트 이름
+   * @param data 이벤트 데이터
+   */
+  public emit(eventName: string, data?: any): void {
+    const event: IEvent = {
+      type: EventType.CUSTOM,
+      target: null,
+      data: { name: eventName, ...data },
+      timestamp: Date.now()
+    };
+    
+    this.queueEvent(event);
+  }
+
+  /**
    * 이벤트 리스너 제거
    * @param type 이벤트 타입
    * @param listener 제거할 리스너
@@ -127,6 +160,21 @@ export class EventManager {
    * @param event 발생할 이벤트
    */
   public emitEvent(event: IEvent): void {
+    this.eventQueue.push(event);
+    this.eventStats.totalEvents++;
+    this.eventStats.eventsThisFrame++;
+
+    // 즉시 처리 모드 (성능 최적화)
+    if (!this.isProcessing) {
+      this.processEvents();
+    }
+  }
+
+  /**
+   * 이벤트 큐에 추가 (비동기 처리)
+   * @param event 큐에 추가할 이벤트
+   */
+  public queueEvent(event: IEvent): void {
     this.eventQueue.push(event);
     this.eventStats.totalEvents++;
     this.eventStats.eventsThisFrame++;
@@ -203,24 +251,24 @@ export class EventManager {
   }
 
   /**
-   * 이벤트 통계 정보 반환
+   * 이벤트 통계 가져오기
    */
   public getStats(): {
-    queueSize: number;
-    listenerCount: number;
     totalEvents: number;
+    totalListeners: number;
     eventsThisFrame: number;
+    queueLength: number;
   } {
     return {
-      queueSize: this.eventQueue.length,
-      listenerCount: this.eventStats.totalListeners,
       totalEvents: this.eventStats.totalEvents,
+      totalListeners: this.eventStats.totalListeners,
       eventsThisFrame: this.eventStats.eventsThisFrame,
+      queueLength: this.eventQueue.length,
     };
   }
 
   /**
-   * 특정 이벤트 타입의 리스너 수 반환
+   * 특정 타입의 리스너 개수 가져오기
    * @param type 이벤트 타입
    */
   public getListenerCount(type: EventType): number {

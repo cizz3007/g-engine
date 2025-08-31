@@ -1,3 +1,5 @@
+import { Camera } from './Camera';
+
 /**
  * 렌더링 시스템
  * 게임 오브젝트의 시각적 표현을 담당
@@ -23,6 +25,9 @@ export class Renderer {
     vertices: 0,
     lastFrameTime: 0,
   };
+
+  // 카메라 시스템
+  private activeCamera: Camera | null = null;
 
   constructor() {
     // 기본 구현
@@ -68,6 +73,11 @@ export class Renderer {
     // 배경색으로 캔버스 클리어
     this.context.fillStyle = this.backgroundColor;
     this.context.fillRect(0, 0, this.canvas!.width, this.canvas!.height);
+
+    // 카메라 변환 적용
+    if (this.activeCamera) {
+      this.applyCameraTransform();
+    }
   }
 
   /**
@@ -76,8 +86,81 @@ export class Renderer {
   public endFrame(): void {
     if (!this.isInitialized) return;
 
+    // 카메라 변환 복원
+    if (this.activeCamera) {
+      this.restoreCameraTransform();
+    }
+
     // 렌더링 통계 업데이트
     this.renderStats.lastFrameTime = performance.now();
+  }
+
+  /**
+   * 활성 카메라 설정
+   */
+  public setActiveCamera(camera: Camera | null): void {
+    this.activeCamera = camera;
+  }
+
+  /**
+   * 활성 카메라 가져오기
+   */
+  public getActiveCamera(): Camera | null {
+    return this.activeCamera;
+  }
+
+  /**
+   * 카메라 변환 적용
+   */
+  private applyCameraTransform(): void {
+    if (!this.context || !this.activeCamera) return;
+
+    const canvas = this.canvas!;
+    const camera = this.activeCamera;
+
+    // 캔버스 중앙을 기준으로 변환
+    this.context.translate(canvas.width / 2, canvas.height / 2);
+    
+    // 카메라 줌 적용
+    this.context.scale(camera.zoom, camera.zoom);
+    
+    // 카메라 회전 적용
+    this.context.rotate(camera.rotation);
+    
+    // 카메라 위치 적용 (반대 방향으로)
+    this.context.translate(-camera.position.x, -camera.position.y);
+    
+    // 카메라 흔들림 적용
+    if (camera.shakeIntensity > 0) {
+      this.context.translate(camera.shakeOffset.x, camera.shakeOffset.y);
+    }
+  }
+
+  /**
+   * 카메라 변환 복원
+   */
+  private restoreCameraTransform(): void {
+    if (!this.context || !this.activeCamera) return;
+
+    const canvas = this.canvas!;
+    const camera = this.activeCamera;
+
+    // 카메라 흔들림 복원
+    if (camera.shakeIntensity > 0) {
+      this.context.translate(-camera.shakeOffset.x, -camera.shakeOffset.y);
+    }
+    
+    // 카메라 위치 복원
+    this.context.translate(camera.position.x, camera.position.y);
+    
+    // 카메라 회전 복원
+    this.context.rotate(-camera.rotation);
+    
+    // 카메라 줌 복원
+    this.context.scale(1 / camera.zoom, 1 / camera.zoom);
+    
+    // 캔버스 중앙 기준 복원
+    this.context.translate(-canvas.width / 2, -canvas.height / 2);
   }
 
   /**
