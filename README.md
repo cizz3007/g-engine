@@ -13,6 +13,7 @@
 - **이벤트 시스템**: 효율적인 이벤트 처리
 - **계층 시스템**: 게임 객체 계층 구조 관리
 - **카메라 시스템**: 게임 오브젝트 추적, 줌, 회전, 흔들림 효과
+- **스프라이트 시스템**: 이미지 렌더링, 애니메이션, 충돌 영역 관리
 
 ### 🖥️ 통합 개발 환경 (IDE)
 
@@ -20,6 +21,7 @@
 - **프로젝트 관리**: 프로젝트 생성, 열기, 저장
 - **실시간 미리보기**: 게임 실행 및 디버깅
 - **콘솔 시스템**: 로그 및 오류 출력
+- **스프라이트 편집기**: 스프라이트 속성 편집, 충돌 영역 설정, 애니메이션 제어
 - **크로스 플랫폼**: Windows, macOS, Linux 지원
 
 ## 🚀 빠른 시작
@@ -232,6 +234,67 @@ CONSOLE_GROUP_LOGS=true
 | 게임 중지     | `Shift+F5`    | `Shift+F5` |
 | 설정          | `Ctrl+,`      | `Cmd+,`    |
 | 앱 종료       | `Ctrl+Q`      | `Cmd+Q`    |
+
+## 🎨 스프라이트 시스템
+
+G-Engine은 강력한 스프라이트 시스템을 제공하여 게임의 시각적 요소를 효율적으로 관리할 수 있습니다.
+
+### 주요 기능
+
+- **이미지 관리**: 다양한 이미지 형식 지원 및 자동 로딩
+- **애니메이션**: 프레임 기반 애니메이션 및 스프라이트 시트 지원
+- **충돌 영역**: AABB, 원형, 다각형 충돌 형태 지원
+- **변환**: 위치, 회전, 스케일, 뒤집기 등 다양한 변환 지원
+- **메모리 최적화**: 스프라이트 풀링 및 자동 메모리 관리
+- **성능 모니터링**: 실시간 성능 통계 및 최적화 제안
+
+### 사용 예제
+
+```typescript
+import { Sprite, SpriteManager, GameObject, AABB, Vector2 } from 'g-engine';
+
+// 스프라이트 매니저를 통한 리소스 관리
+const spriteManager = SpriteManager.getInstance();
+const sprite = await spriteManager.loadSprite('player', '/assets/player.png');
+
+// 게임 오브젝트에 스프라이트 추가
+const player = new GameObject('Player');
+const spriteComponent = new Sprite();
+player.addComponent(spriteComponent);
+
+// 이미지 로드
+await spriteComponent.loadImage('/assets/player.png');
+
+// 충돌 영역 설정
+const collisionShape = new AABB(new Vector2(0, 0), 32, 32);
+spriteComponent.setCollisionShape(collisionShape);
+
+// 애니메이션 추가
+const walkAnimation = {
+  name: 'walk',
+  frames: [
+    { x: 0, y: 0, width: 32, height: 32, duration: 100 },
+    { x: 32, y: 0, width: 32, height: 32, duration: 100 },
+    { x: 64, y: 0, width: 32, height: 32, duration: 100 },
+  ],
+  loop: true,
+  speed: 1.0,
+};
+spriteComponent.addAnimation('walk', walkAnimation);
+
+// 애니메이션 재생
+spriteComponent.playAnimation('walk');
+```
+
+### 스프라이트 편집기
+
+IDE 내장 스프라이트 편집기를 통해 다음 작업을 수행할 수 있습니다:
+
+- **속성 편집**: 투명도, 회전, 스케일, 뒤집기 등
+- **충돌 영역 설정**: 다양한 충돌 형태 및 오프셋 설정
+- **애니메이션 제어**: 재생, 일시정지, 정지 등
+- **성능 모니터링**: 메모리 사용량 및 최적화 제안
+- **리소스 관리**: 스프라이트 업로드, 검색, 정리
 
 ## 🏗️ 프로젝트 구조
 

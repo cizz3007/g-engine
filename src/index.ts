@@ -19,6 +19,12 @@ export { Vector2 } from './math/Vector2.js';
 export { Camera } from './core/Camera.js';
 export { CameraManager } from './core/CameraManager.js';
 
+// 스프라이트 시스템 내보내기
+export { Sprite } from './core/Sprite.js';
+export { SpriteManager } from './core/SpriteManager.js';
+export type { SpriteImage, Animation, AnimationFrame } from './core/Sprite.js';
+export type { SpriteResource, SpriteSheet } from './core/SpriteManager.js';
+
 // 디버깅 시스템 내보내기
 export { DebugManager, debugManager } from './core/DebugManager.js';
 export { ErrorTracker, errorTracker } from './core/ErrorTracker.js';

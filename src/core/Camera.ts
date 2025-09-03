@@ -55,7 +55,7 @@ export class Camera extends Component {
   /**
    * 컴포넌트 업데이트
    */
-  protected onUpdate(deltaTime: number): void {
+  protected override onUpdate(deltaTime: number): void {
     // 타겟 추적 업데이트
     this.updateTargetFollow(deltaTime);
 
@@ -86,7 +86,7 @@ export class Camera extends Component {
       if (distance > 0.1) {
         const moveDistance = this.followSpeed * deltaTime;
         const moveRatio = Math.min(moveDistance / distance, 1.0);
-        this.position = this.position.add(direction.multiplyScalar(moveRatio));
+        this.position = this.position.add(direction.multiply(moveRatio));
       }
     } else {
       // 즉시 추적
@@ -244,7 +244,7 @@ export class Camera extends Component {
     }
     
     // 줌 적용
-    screenPos = screenPos.multiplyScalar(this.zoom);
+    screenPos = screenPos.multiply(this.zoom);
     
     // 흔들림 적용
     screenPos = screenPos.add(this.shakeOffset);
@@ -266,7 +266,7 @@ export class Camera extends Component {
     worldPos = worldPos.subtract(this.shakeOffset);
     
     // 줌 제거
-    worldPos = worldPos.divideScalar(this.zoom);
+    worldPos = worldPos.divide(this.zoom);
     
     // 회전 제거
     if (this.rotation !== 0) {
@@ -286,13 +286,128 @@ export class Camera extends Component {
    */
   public isAreaVisible(worldPos: Vector2, size: Vector2): boolean {
     const screenPos = this.worldToScreen(worldPos);
-    const screenSize = size.multiplyScalar(this.zoom);
+    const screenSize = size.multiply(this.zoom);
     
     return (
       screenPos.x + screenSize.x >= 0 &&
       screenPos.x <= this.viewportWidth &&
       screenPos.y + screenSize.y >= 0 &&
       screenPos.y <= this.viewportHeight
+    );
+  }
+
+  /**
+   * 카메라가 화면 가장자리에 닿았는지 확인
+   */
+  public isAtScreenEdge(): boolean {
+    return (
+      this.isAtLeftEdge() ||
+      this.isAtRightEdge() ||
+      this.isAtTopEdge() ||
+      this.isAtBottomEdge()
+    );
+  }
+
+  /**
+   * 카메라가 왼쪽 가장자리에 닿았는지 확인
+   */
+  public isAtLeftEdge(): boolean {
+    if (!this.enableBounds || !this.bounds) return false;
+    
+    const halfWidth = this.viewportWidth / (2 * this.zoom);
+    return Math.abs(this.position.x - (this.bounds.minX + halfWidth)) < 0.1;
+  }
+
+  /**
+   * 카메라가 오른쪽 가장자리에 닿았는지 확인
+   */
+  public isAtRightEdge(): boolean {
+    if (!this.enableBounds || !this.bounds) return false;
+    
+    const halfWidth = this.viewportWidth / (2 * this.zoom);
+    return Math.abs(this.position.x - (this.bounds.maxX - halfWidth)) < 0.1;
+  }
+
+  /**
+   * 카메라가 위쪽 가장자리에 닿았는지 확인
+   */
+  public isAtTopEdge(): boolean {
+    if (!this.enableBounds || !this.bounds) return false;
+    
+    const halfHeight = this.viewportHeight / (2 * this.zoom);
+    return Math.abs(this.position.y - (this.bounds.minY + halfHeight)) < 0.1;
+  }
+
+  /**
+   * 카메라가 아래쪽 가장자리에 닿았는지 확인
+   */
+  public isAtBottomEdge(): boolean {
+    if (!this.enableBounds || !this.bounds) return false;
+    
+    const halfHeight = this.viewportHeight / (2 * this.zoom);
+    return Math.abs(this.position.y - (this.bounds.maxY - halfHeight)) < 0.1;
+  }
+
+  /**
+   * 카메라가 특정 방향의 가장자리에 닿았는지 확인
+   */
+  public isAtEdge(direction: 'left' | 'right' | 'top' | 'bottom'): boolean {
+    switch (direction) {
+      case 'left':
+        return this.isAtLeftEdge();
+      case 'right':
+        return this.isAtRightEdge();
+      case 'top':
+        return this.isAtTopEdge();
+      case 'bottom':
+        return this.isAtBottomEdge();
+      default:
+        return false;
+    }
+  }
+
+  /**
+   * 카메라가 화면 가장자리에 얼마나 가까운지 거리 반환 (0에 가까울수록 가장자리에 가까움)
+   */
+  public getDistanceToEdge(direction: 'left' | 'right' | 'top' | 'bottom'): number {
+    if (!this.enableBounds || !this.bounds) return Infinity;
+    
+    const halfWidth = this.viewportWidth / (2 * this.zoom);
+    const halfHeight = this.viewportHeight / (2 * this.zoom);
+    
+    switch (direction) {
+      case 'left':
+        return this.position.x - (this.bounds.minX + halfWidth);
+      case 'right':
+        return (this.bounds.maxX - halfWidth) - this.position.x;
+      case 'top':
+        return this.position.y - (this.bounds.minY + halfHeight);
+      case 'bottom':
+        return (this.bounds.maxY - halfHeight) - this.position.y;
+      default:
+        return Infinity;
+    }
+  }
+
+  /**
+   * 카메라가 화면 가장자리에 닿았는지 확인 (경계 설정 없이도 사용 가능)
+   */
+  public isAtViewportEdge(): boolean {
+    const halfWidth = this.viewportWidth / (2 * this.zoom);
+    const halfHeight = this.viewportHeight / (2 * this.zoom);
+    
+    // 현재 뷰포트의 왼쪽, 오른쪽, 위, 아래 경계 계산
+    const leftEdge = this.position.x - halfWidth;
+    const rightEdge = this.position.x + halfWidth;
+    const topEdge = this.position.y - halfHeight;
+    const bottomEdge = this.position.y + halfHeight;
+    
+    // 화면 크기 (0, 0) ~ (viewportWidth, viewportHeight)
+    return (
+      leftEdge <= 0 ||
+      rightEdge >= this.viewportWidth ||
+      topEdge <= 0 ||
+      bottomEdge >= this.viewportHeight
     );
   }
 
@@ -351,5 +466,19 @@ export class Camera extends Component {
     this.shakeOffset = new Vector2(0, 0);
     this.target = null;
     this.targetOffset = new Vector2(0, 0);
+  }
+
+  /**
+   * 카메라 복사
+   */
+  public override clone(): Component {
+    const camera = new Camera();
+    camera.setTarget(this.target, this.targetOffset.clone());
+    
+    if (this.bounds) {
+      camera.setBounds(this.bounds.minX, this.bounds.maxX, this.bounds.minY, this.bounds.maxY);
+    }
+    
+    return camera;
   }
 }

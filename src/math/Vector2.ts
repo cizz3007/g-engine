@@ -1,360 +1,339 @@
 /**
  * 고성능 2D 벡터 클래스
- * 게임 엔진에서 자주 사용되는 벡터 연산들을 최적화
- * 메모리 할당을 최소화하여 가비지 컬렉션 부하 감소
+ * 다양한 수학적, 물리학적 계산을 지원합니다.
  */
 export class Vector2 {
-  public x: number;
-  public y: number;
+  private _x: number;
+  private _y: number;
 
   constructor(x: number = 0, y: number = 0) {
-    this.x = x;
-    this.y = y;
+    this._x = x;
+    this._y = y;
   }
 
-  // 정적 팩토리 메서드들 (메모리 재사용)
-  private static tempVectors: Vector2[] = [];
-  private static tempIndex: number = 0;
+  // 기본 접근자
+  get x(): number { return this._x; }
+  get y(): number { return this._y; }
+  set x(value: number) { this._x = value; }
+  set y(value: number) { this._y = value; }
 
-  /**
-   * 임시 벡터 가져오기 (메모리 할당 방지)
-   */
-  public static getTemp(): Vector2 {
-    if (Vector2.tempIndex >= Vector2.tempVectors.length) {
-      Vector2.tempVectors.push(new Vector2());
-    }
-    const result = Vector2.tempVectors[Vector2.tempIndex];
-    if (result) {
-      Vector2.tempIndex++;
-      return result;
-    }
-    return new Vector2();
+  // 정적 팩토리 메서드들
+  static get zero(): Vector2 { return new Vector2(0, 0); }
+  static get one(): Vector2 { return new Vector2(1, 1); }
+  static get up(): Vector2 { return new Vector2(0, 1); }
+  static get down(): Vector2 { return new Vector2(0, -1); }
+  static get left(): Vector2 { return new Vector2(-1, 0); }
+  static get right(): Vector2 { return new Vector2(1, 0); }
+  static get upLeft(): Vector2 { return new Vector2(-1, 1); }
+  static get upRight(): Vector2 { return new Vector2(1, 1); }
+  static get downLeft(): Vector2 { return new Vector2(-1, -1); }
+  static get downRight(): Vector2 { return new Vector2(1, -1); }
+
+  // 기본 연산 메서드들 (성능 최적화)
+  add(other: Vector2): Vector2 {
+    return new Vector2(this._x + other._x, this._y + other._y);
   }
 
-  /**
-   * 임시 벡터 반환
-   */
-  public static returnTemp(_vector: Vector2): void {
-    if (Vector2.tempIndex > 0) {
-      Vector2.tempIndex--;
-    }
-  }
-
-  /**
-   * 모든 임시 벡터 정리
-   */
-  public static clearTemp(): void {
-    Vector2.tempIndex = 0;
-  }
-
-  // 기본 연산자들
-  public set(x: number, y: number): Vector2 {
-    this.x = x;
-    this.y = y;
+  addInPlace(other: Vector2): Vector2 {
+    this._x += other._x;
+    this._y += other._y;
     return this;
   }
 
-  public copy(other: Vector2): Vector2 {
-    this.x = other.x;
-    this.y = other.y;
+  subtract(other: Vector2): Vector2 {
+    return new Vector2(this._x - other._x, this._y - other._y);
+  }
+
+  subtractInPlace(other: Vector2): Vector2 {
+    this._x -= other._x;
+    this._y -= other._y;
     return this;
   }
 
-  public clone(): Vector2 {
-    return new Vector2(this.x, this.y);
+  multiply(scalar: number): Vector2 {
+    return new Vector2(this._x * scalar, this._y * scalar);
   }
 
-  public equals(other: Vector2): boolean {
-    return this.x === other.x && this.y === other.y;
-  }
-
-  public equalsEpsilon(other: Vector2, epsilon: number = 0.0001): boolean {
-    return (
-      Math.abs(this.x - other.x) < epsilon &&
-      Math.abs(this.y - other.y) < epsilon
-    );
-  }
-
-  // 산술 연산 (메모리 할당 방지)
-  public add(other: Vector2): Vector2 {
-    this.x += other.x;
-    this.y += other.y;
+  multiplyInPlace(scalar: number): Vector2 {
+    this._x *= scalar;
+    this._y *= scalar;
     return this;
   }
 
-  public addScalar(scalar: number): Vector2 {
-    this.x += scalar;
-    this.y += scalar;
+  divide(scalar: number): Vector2 {
+    const inv = 1 / scalar;
+    return new Vector2(this._x * inv, this._y * inv);
+  }
+
+  divideInPlace(scalar: number): Vector2 {
+    const inv = 1 / scalar;
+    this._x *= inv;
+    this._y *= inv;
     return this;
   }
 
-  public addXY(x: number, y: number): Vector2 {
-    this.x += x;
-    this.y += y;
+  // 벡터 연산 메서드들
+  dot(other: Vector2): number {
+    return this._x * other._x + this._y * other._y;
+  }
+
+  cross(other: Vector2): number {
+    return this._x * other._y - this._y * other._x;
+  }
+
+  // 수학적 계산 메서드들
+  magnitude(): number {
+    return Math.sqrt(this._x * this._x + this._y * this._y);
+  }
+
+  magnitudeSquared(): number {
+    return this._x * this._x + this._y * this._y;
+  }
+
+  normalize(): Vector2 {
+    const mag = this.magnitude();
+    if (mag === 0) return Vector2.zero;
+    const inv = 1 / mag;
+    return new Vector2(this._x * inv, this._y * inv);
+  }
+
+  normalizeInPlace(): Vector2 {
+    const mag = this.magnitude();
+    if (mag === 0) return this;
+    const inv = 1 / mag;
+    this._x *= inv;
+    this._y *= inv;
     return this;
   }
 
-  public subtract(other: Vector2): Vector2 {
-    this.x -= other.x;
-    this.y -= other.y;
-    return this;
-  }
-
-  public subtractScalar(scalar: number): Vector2 {
-    this.x -= scalar;
-    this.y -= scalar;
-    return this;
-  }
-
-  public subtractXY(x: number, y: number): Vector2 {
-    this.x -= x;
-    this.y -= y;
-    return this;
-  }
-
-  public multiply(other: Vector2): Vector2 {
-    this.x *= other.x;
-    this.y *= other.y;
-    return this;
-  }
-
-  public multiplyScalar(scalar: number): Vector2 {
-    this.x *= scalar;
-    this.y *= scalar;
-    return this;
-  }
-
-  public multiplyXY(x: number, y: number): Vector2 {
-    this.x *= x;
-    this.y *= y;
-    return this;
-  }
-
-  public divide(other: Vector2): Vector2 {
-    this.x /= other.x;
-    this.y /= other.y;
-    return this;
-  }
-
-  public divideScalar(scalar: number): Vector2 {
-    this.x /= scalar;
-    this.y /= scalar;
-    return this;
-  }
-
-  // 정규화 및 크기 관련
-  public length(): number {
-    return Math.sqrt(this.x * this.x + this.y * this.y);
-  }
-
-  public lengthSquared(): number {
-    return this.x * this.x + this.y * this.y;
-  }
-
-  public normalize(): Vector2 {
-    const length = this.length();
-    if (length > 0) {
-      this.x /= length;
-      this.y /= length;
-    }
-    return this;
-  }
-
-  public normalized(): Vector2 {
-    return this.clone().normalize();
-  }
-
-  public magnitude(): number {
-    return this.length();
-  }
-
-  public distanceTo(other: Vector2): number {
-    return this.distance(other);
-  }
-
-  public setLength(length: number): Vector2 {
-    return this.normalize().multiplyScalar(length);
-  }
-
-  public distance(other: Vector2): number {
-    const dx = this.x - other.x;
-    const dy = this.y - other.y;
+  // 물리학적 계산 메서드들
+  distance(other: Vector2): number {
+    const dx = this._x - other._x;
+    const dy = this._y - other._y;
     return Math.sqrt(dx * dx + dy * dy);
   }
 
-  public distanceSquared(other: Vector2): number {
-    const dx = this.x - other.x;
-    const dy = this.y - other.y;
+  distanceSquared(other: Vector2): number {
+    const dx = this._x - other._x;
+    const dy = this._y - other._y;
     return dx * dx + dy * dy;
   }
 
-  public manhattanDistance(other: Vector2): number {
-    return Math.abs(this.x - other.x) + Math.abs(this.y - other.y);
+  angle(): number {
+    return Math.atan2(this._y, this._x);
   }
 
-  // 각도 관련
-  public angle(): number {
-    return Math.atan2(this.y, this.x);
+  angleTo(other: Vector2): number {
+    return Math.atan2(other._y - this._y, other._x - this._x);
   }
 
-  public setAngle(angle: number): Vector2 {
-    const length = this.length();
-    this.x = Math.cos(angle) * length;
-    this.y = Math.sin(angle) * length;
-    return this;
-  }
-
-  public rotate(angle: number): Vector2 {
+  // 회전 및 변환 메서드들
+  rotate(angle: number): Vector2 {
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
-    const x = this.x * cos - this.y * sin;
-    const y = this.x * sin + this.y * cos;
-    this.x = x;
-    this.y = y;
-    return this;
+    return new Vector2(
+      this._x * cos - this._y * sin,
+      this._x * sin + this._y * cos
+    );
   }
 
-  public rotateAround(center: Vector2, angle: number): Vector2 {
+  rotateInPlace(angle: number): Vector2 {
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
-    const dx = this.x - center.x;
-    const dy = this.y - center.y;
-    this.x = center.x + dx * cos - dy * sin;
-    this.y = center.y + dx * sin + dy * cos;
+    const newX = this._x * cos - this._y * sin;
+    const newY = this._x * sin + this._y * cos;
+    this._x = newX;
+    this._y = newY;
     return this;
   }
 
-  // 내적 및 외적
-  public dot(other: Vector2): number {
-    return this.x * other.x + this.y * other.y;
+  rotateAround(center: Vector2, angle: number): Vector2 {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const dx = this._x - center._x;
+    const dy = this._y - center._y;
+    return new Vector2(
+      center._x + dx * cos - dy * sin,
+      center._y + dx * sin + dy * cos
+    );
   }
 
-  public cross(other: Vector2): number {
-    return this.x * other.y - this.y * other.x;
+  // 보간 메서드들
+  lerp(other: Vector2, t: number): Vector2 {
+    const clampedT = Math.max(0, Math.min(1, t));
+    return new Vector2(
+      this._x + (other._x - this._x) * clampedT,
+      this._y + (other._y - this._y) * clampedT
+    );
   }
 
-  // 보간
-  public lerp(other: Vector2, t: number): Vector2 {
-    this.x += (other.x - this.x) * t;
-    this.y += (other.y - this.y) * t;
-    return this;
-  }
-
-  public slerp(other: Vector2, t: number): Vector2 {
+  slerp(other: Vector2, t: number): Vector2 {
+    const clampedT = Math.max(0, Math.min(1, t));
     const dot = this.dot(other);
-    const angle = Math.acos(Math.max(-1, Math.min(1, dot)));
-
-    if (angle < 0.0001) {
-      return this.lerp(other, t);
+    const clampedDot = Math.max(-1, Math.min(1, dot));
+    const theta = Math.acos(clampedDot) * clampedT;
+    
+    if (Math.abs(clampedDot) > 0.9995) {
+      return this.lerp(other, clampedT);
     }
+    
+    const relativeVec = other.subtract(this.multiply(clampedDot)).normalize();
+    return this.multiply(Math.cos(theta)).add(relativeVec.multiply(Math.sin(theta)));
+  }
 
-    const sinAngle = Math.sin(angle);
-    const sinT = Math.sin(t * angle);
-    const sin1T = Math.sin((1 - t) * angle);
+  // 유틸리티 메서드들
+  clone(): Vector2 {
+    return new Vector2(this._x, this._y);
+  }
 
-    this.x = (this.x * sin1T + other.x * sinT) / sinAngle;
-    this.y = (this.y * sin1T + other.y * sinT) / sinAngle;
+  copyFrom(other: Vector2): Vector2 {
+    this._x = other._x;
+    this._y = other._y;
     return this;
   }
 
-  // 유틸리티
-  public clamp(min: Vector2, max: Vector2): Vector2 {
-    this.x = Math.max(min.x, Math.min(max.x, this.x));
-    this.y = Math.max(min.y, Math.min(max.y, this.y));
+  set(x: number, y: number): Vector2 {
+    this._x = x;
+    this._y = y;
     return this;
   }
 
-  public clampScalar(min: number, max: number): Vector2 {
-    this.x = Math.max(min, Math.min(max, this.x));
-    this.y = Math.max(min, Math.min(max, this.y));
+  equals(other: Vector2, epsilon: number = 0.0001): boolean {
+    return Math.abs(this._x - other._x) < epsilon && 
+           Math.abs(this._y - other._y) < epsilon;
+  }
+
+  isZero(epsilon: number = 0.0001): boolean {
+    return Math.abs(this._x) < epsilon && Math.abs(this._y) < epsilon;
+  }
+
+  // 고급 수학적 메서드들
+  reflect(normal: Vector2): Vector2 {
+    const dot = this.dot(normal);
+    return this.subtract(normal.multiply(2 * dot));
+  }
+
+  refract(normal: Vector2, refractionIndex: number): Vector2 {
+    const dot = this.dot(normal);
+    const k = 1 - refractionIndex * refractionIndex * (1 - dot * dot);
+    if (k < 0) return Vector2.zero;
+    return this.multiply(refractionIndex).subtract(normal.multiply(refractionIndex * dot + Math.sqrt(k)));
+  }
+
+  // 물리학적 시뮬레이션 메서드들
+  project(other: Vector2): Vector2 {
+    const dot = this.dot(other);
+    const magSq = other.magnitudeSquared();
+    if (magSq === 0) return Vector2.zero;
+    return other.multiply(dot / magSq);
+  }
+
+  reject(other: Vector2): Vector2 {
+    return this.subtract(this.project(other));
+  }
+
+  // 게임 개발 유틸리티 메서드들
+  moveTowards(target: Vector2, maxDistanceDelta: number): Vector2 {
+    const toVector = target.subtract(this);
+    const dist = toVector.magnitude();
+    if (dist <= maxDistanceDelta || dist === 0) {
+      return target.clone();
+    }
+    return this.add(toVector.multiply(maxDistanceDelta / dist));
+  }
+
+  clampMagnitude(maxLength: number): Vector2 {
+    const mag = this.magnitude();
+    if (mag <= maxLength) return this.clone();
+    return this.normalize().multiply(maxLength);
+  }
+
+  // 통계적 메서드들
+  min(other: Vector2): Vector2 {
+    return new Vector2(
+      Math.min(this._x, other._x),
+      Math.min(this._y, other._y)
+    );
+  }
+
+  max(other: Vector2): Vector2 {
+    return new Vector2(
+      Math.max(this._x, other._x),
+      Math.max(this._y, other._y)
+    );
+  }
+
+  // 배열 변환 메서드들
+  toArray(): [number, number] {
+    return [this._x, this._y];
+  }
+
+  toFloat32Array(): Float32Array {
+    return new Float32Array([this._x, this._y]);
+  }
+
+  fromArray(array: [number, number] | Float32Array | number[]): Vector2 {
+    if (array && array.length >= 2) {
+      this._x = Number(array[0]) || 0;
+      this._y = Number(array[1]) || 0;
+    } else {
+      this._x = 0;
+      this._y = 0;
+    }
     return this;
   }
 
-  public floor(): Vector2 {
-    this.x = Math.floor(this.x);
-    this.y = Math.floor(this.y);
-    return this;
+  // 문자열 표현
+  toString(): string {
+    return `Vector2(${this._x.toFixed(4)}, ${this._y.toFixed(4)})`;
   }
 
-  public ceil(): Vector2 {
-    this.x = Math.ceil(this.x);
-    this.y = Math.ceil(this.y);
-    return this;
+  // JSON 직렬화
+  toJSON(): { x: number; y: number } {
+    return { x: this._x, y: this._y };
   }
 
-  public round(): Vector2 {
-    this.x = Math.round(this.x);
-    this.y = Math.round(this.y);
-    return this;
+  // 정적 유틸리티 메서드들
+  static fromAngle(angle: number, magnitude: number = 1): Vector2 {
+    return new Vector2(
+      Math.cos(angle) * magnitude,
+      Math.sin(angle) * magnitude
+    );
   }
 
-  public abs(): Vector2 {
-    this.x = Math.abs(this.x);
-    this.y = Math.abs(this.y);
-    return this;
+  static random(magnitude: number = 1): Vector2 {
+    const angle = Math.random() * Math.PI * 2;
+    return Vector2.fromAngle(angle, magnitude);
   }
 
-  public min(other: Vector2): Vector2 {
-    this.x = Math.min(this.x, other.x);
-    this.y = Math.min(this.y, other.y);
-    return this;
+  static randomInRange(minMagnitude: number, maxMagnitude: number): Vector2 {
+    const magnitude = minMagnitude + Math.random() * (maxMagnitude - minMagnitude);
+    return Vector2.random(magnitude);
   }
 
-  public max(other: Vector2): Vector2 {
-    this.x = Math.max(this.x, other.x);
-    this.y = Math.max(this.y, other.y);
-    return this;
+  static average(vectors: Vector2[]): Vector2 {
+    if (vectors.length === 0) return Vector2.zero;
+    let sumX = 0, sumY = 0;
+    for (const vec of vectors) {
+      sumX += vec._x;
+      sumY += vec._y;
+    }
+    return new Vector2(sumX / vectors.length, sumY / vectors.length);
   }
 
-  // 정적 메서드들
-  public static add(a: Vector2, b: Vector2): Vector2 {
-    return new Vector2(a.x + b.x, a.y + b.y);
-  }
-
-  public static subtract(a: Vector2, b: Vector2): Vector2 {
-    return new Vector2(a.x - b.x, a.y - b.y);
-  }
-
-  public static multiply(a: Vector2, b: Vector2): Vector2 {
-    return new Vector2(a.x * b.x, a.y * b.y);
-  }
-
-  public static divide(a: Vector2, b: Vector2): Vector2 {
-    return new Vector2(a.x / b.x, a.y / b.y);
-  }
-
-  public static lerp(a: Vector2, b: Vector2, t: number): Vector2 {
-    return new Vector2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
-  }
-
-  public static distance(a: Vector2, b: Vector2): number {
-    const dx = a.x - b.x;
-    const dy = a.y - b.y;
-    return Math.sqrt(dx * dx + dy * dy);
-  }
-
-  public static angle(a: Vector2, b: Vector2): number {
-    return Math.atan2(b.y - a.y, b.x - a.x);
-  }
-
-  // 상수 벡터들
-  public static readonly ZERO = new Vector2(0, 0);
-  public static readonly ONE = new Vector2(1, 1);
-  public static readonly UP = new Vector2(0, -1);
-  public static readonly DOWN = new Vector2(0, 1);
-  public static readonly LEFT = new Vector2(-1, 0);
-  public static readonly RIGHT = new Vector2(1, 0);
-
-  // 문자열 변환
-  public toString(): string {
-    return `Vector2(${this.x.toFixed(2)}, ${this.y.toFixed(2)})`;
-  }
-
-  public toArray(): [number, number] {
-    return [this.x, this.y];
-  }
-
-  public toObject(): { x: number; y: number } {
-    return { x: this.x, y: this.y };
+  static weightedAverage(vectors: Vector2[], weights: number[]): Vector2 {
+    if (vectors.length === 0 || vectors.length !== weights.length) return Vector2.zero;
+    let sumX = 0, sumY = 0, totalWeight = 0;
+    for (let i = 0; i < vectors.length; i++) {
+      const vector = vectors[i];
+      const weight = weights[i];
+      if (vector && weight !== undefined) {
+        sumX += vector._x * weight;
+        sumY += vector._y * weight;
+        totalWeight += weight;
+      }
+    }
+    if (totalWeight === 0) return Vector2.zero;
+    return new Vector2(sumX / totalWeight, sumY / totalWeight);
   }
 }

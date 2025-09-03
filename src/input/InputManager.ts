@@ -122,9 +122,9 @@ class MouseState {
   }
 
   updatePosition(x: number, y: number): void {
-    this.previousPosition.copy(this.position);
+    this.previousPosition.copyFrom(this.position);
     this.position.set(x, y);
-    this.delta = Vector2.subtract(this.position, this.previousPosition);
+    this.delta = this.position.subtract(this.previousPosition);
   }
 
   updateWheel(deltaX: number, deltaY: number): void {

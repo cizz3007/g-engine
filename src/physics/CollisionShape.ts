@@ -53,7 +53,7 @@ export abstract class CollisionShape {
    * 형태 업데이트 (위치 변경 등)
    */
   updatePosition(newPosition: Vector2): void {
-    this.position.copy(newPosition);
+    this.position.copyFrom(newPosition);
   }
 
   /**
@@ -204,7 +204,7 @@ export class Circle extends CollisionShape {
   intersects(other: CollisionShape): boolean {
     if (other.type === CollisionShapeType.CIRCLE) {
       const otherCircle = other as Circle;
-      const distance = this.position.distanceTo(otherCircle.position);
+      const distance = this.position.distance(otherCircle.position);
       return distance <= this.radius + otherCircle.radius;
     } else if (other.type === CollisionShapeType.AABB) {
       return (other as AABB).intersectsCircle(this);
@@ -229,14 +229,14 @@ export class Circle extends CollisionShape {
 
     if (other.type === CollisionShapeType.CIRCLE) {
       const otherCircle = other as Circle;
-      const direction = Vector2.subtract(otherCircle.position, this.position);
+      const direction = otherCircle.position.subtract(this.position);
       const distance = direction.magnitude();
       const totalRadius = this.radius + otherCircle.radius;
 
       info.penetrationDepth = totalRadius - distance;
-      info.normal = direction.normalized();
-      const normalScaled = info.normal.clone().multiplyScalar(this.radius);
-      info.contactPoint = Vector2.add(this.position, normalScaled);
+      info.normal = direction.normalize();
+      const normalScaled = info.normal.clone().multiply(this.radius);
+      info.contactPoint = this.position.add(normalScaled);
     }
 
     return info;
@@ -250,7 +250,7 @@ export class Circle extends CollisionShape {
    * 점이 원 내부에 있는지 검사
    */
   containsPoint(point: Vector2): boolean {
-    return this.position.distanceTo(point) <= this.radius;
+    return this.position.distance(point) <= this.radius;
   }
 }
 

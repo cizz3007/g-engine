@@ -116,9 +116,9 @@ export class Transform extends Component {
     } else {
       // 부모가 없는 경우 로컬 변환을 그대로 사용
       this.worldMatrix = [...this.localMatrix];
-      this.worldPosition.copy(this.position);
+      this.worldPosition.copyFrom(this.position);
       this.worldRotation = this.rotation;
-      this.worldScale.copy(this.scale);
+      this.worldScale.copyFrom(this.scale);
     }
   }
 
@@ -184,7 +184,7 @@ export class Transform extends Component {
   }
 
   public translate(x: number, y: number): Transform {
-    this.position.addXY(x, y);
+    this.position = this.position.add(new Vector2(x, y));
     this.markLocalDirty();
     return this;
   }
@@ -215,10 +215,8 @@ export class Transform extends Component {
   }
 
   public lookAt(target: Vector2): Transform {
-    const direction = Vector2.getTemp();
-    direction.copy(target).subtract(this.position);
+    const direction = target.subtract(this.position);
     this.rotation = direction.angle();
-    Vector2.returnTemp(direction);
     this.markLocalDirty();
     return this;
   }
@@ -243,13 +241,13 @@ export class Transform extends Component {
   }
 
   public scaleBy(factor: number): Transform {
-    this.scale.multiplyScalar(factor);
+    this.scale = this.scale.multiply(factor);
     this.markLocalDirty();
     return this;
   }
 
   public scaleByXY(x: number, y: number): Transform {
-    this.scale.multiplyXY(x, y);
+    this.scale = new Vector2(this.scale.x * x, this.scale.y * y);
     this.markLocalDirty();
     return this;
   }

@@ -1,5 +1,5 @@
 import { Camera } from './Camera';
-import { Vector2 } from '../math/Vector2';
+
 import { EventManager } from './EventManager';
 
 /**
@@ -171,8 +171,7 @@ export class CameraManager {
     progress: number
   ): void {
     // 위치 보간
-    const interpolatedPosition = Vector2.lerp(
-      from.position,
+    const interpolatedPosition = from.position.lerp(
       to.position,
       progress
     );
