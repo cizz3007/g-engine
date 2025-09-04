@@ -4,253 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>G-Engine IDE</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-    />
+    <style>
+      /* 기본 스타일 - CSS 로딩 전까지 적용 */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      #root {
+        width: 100%;
+        height: 100vh;
+      }
+    </style>
   </head>
   <body>
-    <div class="ide-container">
-      <!-- 툴바 -->
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <button
-            id="new-project-btn"
-            class="toolbar-btn"
-            title="새 프로젝트 (Ctrl+N)"
-          >
-            <i class="fas fa-plus"></i>
-          </button>
-          <button
-            id="open-project-btn"
-            class="toolbar-btn"
-            title="프로젝트 열기 (Ctrl+O)"
-          >
-            <i class="fas fa-folder-open"></i>
-          </button>
-          <button
-            id="save-project-btn"
-            class="toolbar-btn"
-            title="프로젝트 저장 (Ctrl+S)"
-          >
-            <i class="fas fa-save"></i>
-          </button>
-        </div>
-
-        <div class="toolbar-center">
-          <button
-            id="run-game-btn"
-            class="toolbar-btn primary"
-            title="게임 실행 (F5)"
-          >
-            <i class="fas fa-play"></i>
-          </button>
-          <button
-            id="stop-game-btn"
-            class="toolbar-btn danger"
-            title="게임 중지 (Shift+F5)"
-            disabled
-          >
-            <i class="fas fa-stop"></i>
-          </button>
-        </div>
-
-        <div class="toolbar-right">
-          <button id="settings-btn" class="toolbar-btn" title="설정 (Ctrl+,)">
-            <i class="fas fa-cog"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- 메인 컨테이너 -->
-      <div class="main-container">
-        <!-- 사이드바 -->
-        <div class="sidebar">
-          <!-- 프로젝트 탐색기 -->
-          <div class="sidebar-panel">
-            <div class="panel-header">
-              <h3><i class="fas fa-project-diagram"></i> 프로젝트</h3>
-            </div>
-            <div id="project-explorer" class="panel-content">
-              <!-- 프로젝트 파일들이 여기에 표시됩니다 -->
-            </div>
-          </div>
-
-          <!-- 속성 패널 -->
-          <div class="sidebar-panel">
-            <div class="panel-header">
-              <h3><i class="fas fa-cogs"></i> 속성</h3>
-            </div>
-            <div id="properties-panel" class="panel-content">
-              <div class="property-group">
-                <label>파일 이름:</label>
-                <span id="file-name">-</span>
-              </div>
-              <div class="property-group">
-                <label>파일 경로:</label>
-                <span id="file-path">-</span>
-              </div>
-              <div class="property-group">
-                <label>수정됨:</label>
-                <span id="file-modified">-</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 메인 패널 -->
-        <div class="main-panel">
-          <!-- 코드 에디터 -->
-          <div class="editor-container">
-            <div class="editor-header">
-              <div class="editor-tabs">
-                <div id="editor-tab" class="editor-tab active">
-                  <span id="tab-title">game.ts</span>
-                  <button class="tab-close" title="탭 닫기">×</button>
-                </div>
-              </div>
-              <div class="editor-actions">
-                <button
-                  id="save-file-btn"
-                  class="action-btn"
-                  title="파일 저장 (Ctrl+S)"
-                >
-                  <i class="fas fa-save"></i>
-                </button>
-                <button
-                  id="save-file-as-btn"
-                  class="action-btn"
-                  title="다른 이름으로 저장"
-                >
-                  <i class="fas fa-save"></i>
-                </button>
-              </div>
-            </div>
-            <textarea
-              id="code-editor"
-              placeholder="여기에 코드를 입력하세요..."
-            ></textarea>
-          </div>
-
-          <!-- 게임 뷰 -->
-          <div class="game-container">
-            <div class="game-header">
-              <h3><i class="fas fa-gamepad"></i> 게임 뷰</h3>
-            </div>
-            <div id="game-view" class="game-content">
-              <div class="game-placeholder">
-                <i class="fas fa-play-circle"></i>
-                <p>게임을 실행하려면 실행 버튼을 클릭하세요</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 하단 패널 -->
-      <div class="bottom-panel">
-        <div class="panel-header">
-          <h3><i class="fas fa-terminal"></i> 콘솔</h3>
-          <button id="clear-console-btn" class="clear-btn" title="콘솔 지우기">
-            <i class="fas fa-trash"></i>
-          </button>
-        </div>
-        <div id="console-output" class="console-content">
-          <!-- 콘솔 출력이 여기에 표시됩니다 -->
-        </div>
-      </div>
-    </div>
-
-    <!-- 새 프로젝트 모달 -->
-    <div id="new-project-modal" class="modal">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h3>새 프로젝트</h3>
-          <button class="modal-close" onclick="hideNewProjectModal()">
-            &times;
-          </button>
-        </div>
-        <form id="new-project-form">
-          <div class="form-group">
-            <label for="new-project-name">프로젝트 이름:</label>
-            <input
-              type="text"
-              id="new-project-name"
-              required
-              placeholder="프로젝트 이름을 입력하세요"
-            />
-          </div>
-          <div class="form-group">
-            <label for="new-project-path">프로젝트 경로:</label>
-            <div class="path-input">
-              <input
-                type="text"
-                id="new-project-path"
-                required
-                placeholder="프로젝트 경로를 선택하세요"
-              />
-              <button type="button" id="browse-path-btn" class="browse-btn">
-                찾아보기
-              </button>
-            </div>
-          </div>
-          <div class="form-actions">
-            <button
-              type="button"
-              onclick="hideNewProjectModal()"
-              class="btn btn-secondary"
-            >
-              취소
-            </button>
-            <button type="submit" class="btn btn-primary">생성</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- 설정 모달 -->
-    <div id="settings-modal" class="modal">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h3>설정</h3>
-          <button class="modal-close" onclick="hideSettingsModal()">
-            &times;
-          </button>
-        </div>
-        <form id="settings-form">
-          <div class="form-group">
-            <label for="theme-select">테마:</label>
-            <select id="theme-select">
-              <option value="dark">다크</option>
-              <option value="light">라이트</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="font-size">글꼴 크기:</label>
-            <input type="range" id="font-size" min="10" max="24" value="14" />
-            <span id="font-size-value">14</span>
-          </div>
-          <div class="form-group">
-            <label>
-              <input type="checkbox" id="auto-save" checked />
-              자동 저장
-            </label>
-          </div>
-          <div class="form-actions">
-            <button
-              type="button"
-              onclick="hideSettingsModal()"
-              class="btn btn-secondary"
-            >
-              취소
-            </button>
-            <button type="submit" class="btn btn-primary">저장</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <script src="renderer.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

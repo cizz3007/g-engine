@@ -77,6 +77,13 @@ export default [
     },
   },
   {
-    ignores: ['dist/', '*.config.js', 'tsconfig.json', 'node_modules/', '*.js'],
+    ignores: [
+      'dist/',
+      '*.config.js',
+      'tsconfig.json',
+      'node_modules/',
+      '*.js',
+      'electron/',
+    ],
   },
 ];

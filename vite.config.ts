@@ -1,23 +1,18 @@
-import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
+  plugins: [react()],
+  base: './',
   build: {
-    lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'GEngine',
-      fileName: format => `g-engine.${format}.js`,
-      formats: ['es', 'umd', 'cjs'],
-    },
+    outDir: 'dist',
+    sourcemap: true,
     rollupOptions: {
-      external: [],
-      output: {
-        globals: {},
+      input: {
+        main: resolve(__dirname, 'index.html'),
       },
     },
-    sourcemap: true,
-    outDir: 'dist',
-    clean: true,
   },
   resolve: {
     alias: {
@@ -25,11 +20,17 @@ export default defineConfig({
     },
   },
   server: {
-    port: 3000,
-    open: true,
+    port: 5173,
+    strictPort: true,
   },
   preview: {
     port: 4173,
-    open: true,
+    strictPort: true,
+  },
+  css: {
+    postcss: './postcss.config.mjs',
+  },
+  optimizeDeps: {
+    include: ['react', 'react-dom'],
   },
 });

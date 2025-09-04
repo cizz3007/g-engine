@@ -27,7 +27,16 @@ function createWindow() {
     show: false,
   });
 
-  mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  // 개발 환경에서는 Vite 개발 서버를 사용
+  if (
+    process.env['NODE_ENV'] === 'development' ||
+    process.env['NODE_ENV'] !== 'production'
+  ) {
+    mainWindow.loadURL('http://localhost:5173');
+  } else {
+    // 프로덕션에서는 빌드된 파일을 로드
+    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+  }
 
   if (process.env['NODE_ENV'] === 'development') {
     mainWindow.webContents.openDevTools();

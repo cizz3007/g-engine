@@ -1,7 +1,7 @@
 import { EventManager, EventType, IEvent } from '../core/EventManager';
 import { Vector2 } from '../math/Vector2';
 
-import { CollisionShape, CollisionInfo, AABB } from './CollisionShape';
+import { AABB, CollisionInfo, CollisionShape } from './CollisionShape';
 import { SpatialHashGrid } from './SpatialHashGrid';
 
 /**
@@ -46,12 +46,12 @@ export class CollisionManager {
   private activeShapes: Map<string, CollisionShape> = new Map();
   private collisionPairs: Map<string, CollisionPair> = new Map();
   private frameCounter: number = 0;
-  
+
   // 개선된 성능 최적화
   private updateQueue: Set<CollisionShape> = new Set();
   private dirtyShapes: Set<CollisionShape> = new Set();
   private collisionLayers: Map<number, CollisionLayer> = new Map();
-  
+
   // 개선된 성능 통계
   private stats = {
     totalShapes: 0,
@@ -94,11 +94,11 @@ export class CollisionManager {
    */
   private initializeDefaultLayers(): void {
     // 기본 레이어 설정
-    this.addCollisionLayer(0, 'Default', 0xFFFFFFFF);
-    this.addCollisionLayer(1, 'Player', 0xFFFFFFFF);
-    this.addCollisionLayer(2, 'Enemy', 0xFFFFFFFF);
-    this.addCollisionLayer(3, 'Projectile', 0xFFFFFFFF);
-    this.addCollisionLayer(4, 'Environment', 0xFFFFFFFF);
+    this.addCollisionLayer(0, 'Default', 0xffffffff);
+    this.addCollisionLayer(1, 'Player', 0xffffffff);
+    this.addCollisionLayer(2, 'Enemy', 0xffffffff);
+    this.addCollisionLayer(3, 'Projectile', 0xffffffff);
+    this.addCollisionLayer(4, 'Environment', 0xffffffff);
     this.addCollisionLayer(5, 'UI', 0x00000000); // UI는 충돌하지 않음
   }
 
@@ -119,7 +119,7 @@ export class CollisionManager {
     this.activeShapes.set(shapeId, shape);
     this.spatialGrid.add(shape);
     this.stats.totalShapes++;
-    
+
     // 초기 위치를 공간 그리드에 등록
     this.updateShape(shape);
   }
@@ -137,7 +137,7 @@ export class CollisionManager {
 
     // 관련된 충돌 쌍 제거
     this.removeCollisionPairsForShape(shape);
-    
+
     // 업데이트 큐에서도 제거
     this.updateQueue.delete(shape);
     this.dirtyShapes.delete(shape);
@@ -166,7 +166,7 @@ export class CollisionManager {
 
     // 배치 업데이트로 성능 최적화
     this.processBatchUpdates();
-    
+
     // 더티한 형태들만 업데이트
     this.updateDirtyShapes();
 
@@ -186,7 +186,10 @@ export class CollisionManager {
   private processBatchUpdates(): void {
     if (this.updateQueue.size === 0) return;
 
-    const batchSize = Math.min(this.options.batchUpdateSize, this.updateQueue.size);
+    const batchSize = Math.min(
+      this.options.batchUpdateSize,
+      this.updateQueue.size
+    );
     const batch = Array.from(this.updateQueue).slice(0, batchSize);
 
     for (const shape of batch) {
@@ -210,10 +213,11 @@ export class CollisionManager {
    */
   private performCollisionDetection(): void {
     const shapes = Array.from(this.activeShapes.values());
-    
+
     // 공간 해시 그리드 효율성 계산
     const gridStats = this.spatialGrid.getStats();
-    this.stats.spatialHashEfficiency = gridStats.activeCells / Math.max(gridStats.totalObjects, 1);
+    this.stats.spatialHashEfficiency =
+      gridStats.activeCells / Math.max(gridStats.totalObjects, 1);
 
     for (const shape of shapes) {
       this.checkCollisionsForShape(shape);
@@ -250,7 +254,13 @@ export class CollisionManager {
 
       if (collisionInfo.hasCollision) {
         this.stats.actualCollisions++;
-        this.handleCollision(shape, other, collisionInfo, existingPair, pairKey);
+        this.handleCollision(
+          shape,
+          other,
+          collisionInfo,
+          existingPair,
+          pairKey
+        );
       }
     }
   }
@@ -259,7 +269,7 @@ export class CollisionManager {
    * 예측적 충돌 검사
    */
   private checkPredictiveCollisions(
-    shape: CollisionShape, 
+    shape: CollisionShape,
     potentialCollisions: CollisionShape[]
   ): void {
     const velocity = (shape as any).velocity;
@@ -275,13 +285,13 @@ export class CollisionManager {
         // 예측 위치에서의 충돌 검사
         const originalPos = shape.position.clone();
         shape.updatePosition(predictedPosition);
-        
+
         const collisionInfo = shape.getCollisionInfo(other);
         if (collisionInfo.hasCollision) {
           // 예측 충돌 이벤트 발생
           this.emitPredictiveCollisionEvent(shape, other, collisionInfo);
         }
-        
+
         // 원래 위치로 복원
         shape.updatePosition(originalPos);
       }
@@ -299,8 +309,8 @@ export class CollisionManager {
     pairKey: string
   ): void {
     // 새로운 충돌인지 확인
-    const isNewCollision = !existingPair || 
-      existingPair.lastCollisionFrame < this.frameCounter - 1;
+    const isNewCollision =
+      !existingPair || existingPair.lastCollisionFrame < this.frameCounter - 1;
 
     // 충돌 쌍 정보 업데이트
     this.updateCollisionPair(pairKey, shapeA, shapeB);
@@ -323,7 +333,7 @@ export class CollisionManager {
     shapeB: CollisionShape
   ): void {
     const existingPair = this.collisionPairs.get(pairKey);
-    
+
     this.collisionPairs.set(pairKey, {
       shapeA,
       shapeB,
@@ -414,8 +424,11 @@ export class CollisionManager {
 
     while (iterations < maxIterations) {
       const info = shapeA.getCollisionInfo(shapeB);
-      
-      if (!info.hasCollision || info.penetrationDepth < this.options.collisionTolerance) {
+
+      if (
+        !info.hasCollision ||
+        info.penetrationDepth < this.options.collisionTolerance
+      ) {
         break;
       }
 
@@ -465,7 +478,7 @@ export class CollisionManager {
     // 레이어 마스크 검사
     const layerA = this.collisionLayers.get(shapeA.layer);
     const layerB = this.collisionLayers.get(shapeB.layer);
-    
+
     if (layerA && layerB) {
       return (layerA.mask & (1 << layerB.id)) !== 0;
     }
@@ -486,9 +499,11 @@ export class CollisionManager {
    * 형태 ID 생성
    */
   private getShapeId(shape: CollisionShape): string {
-    return (shape as any).id || 
-           (shape as any).gameObjectId || 
-           `${shape.constructor.name}_${Math.random().toString(36).substr(2, 9)}`;
+    return (
+      (shape as any).id ||
+      (shape as any).gameObjectId ||
+      `${shape.constructor.name}_${Math.random().toString(36).substr(2, 9)}`
+    );
   }
 
   /**
@@ -496,13 +511,13 @@ export class CollisionManager {
    */
   private removeCollisionPairsForShape(shape: CollisionShape): void {
     const keysToRemove: string[] = [];
-    
+
     for (const [key, pair] of this.collisionPairs) {
       if (pair.shapeA === shape || pair.shapeB === shape) {
         keysToRemove.push(key);
       }
     }
-    
+
     for (const key of keysToRemove) {
       this.collisionPairs.delete(key);
     }
@@ -552,7 +567,8 @@ export class CollisionManager {
     this.stats.lastUpdateTime = updateTime;
     this.stats.totalUpdateTime += updateTime;
     this.stats.updateCount++;
-    this.stats.averageUpdateTime = this.stats.totalUpdateTime / this.stats.updateCount;
+    this.stats.averageUpdateTime =
+      this.stats.totalUpdateTime / this.stats.updateCount;
   }
 
   /**
@@ -565,7 +581,10 @@ export class CollisionManager {
     for (const shape of potentialShapes) {
       if (layer !== undefined && shape.layer !== layer) continue;
 
-      if ((shape as any).containsPoint && (shape as any).containsPoint(position)) {
+      if (
+        (shape as any).containsPoint &&
+        (shape as any).containsPoint(position)
+      ) {
         result.push(shape);
       }
     }
@@ -608,7 +627,7 @@ export class CollisionManager {
       const currentPos = origin.add(
         normalizedDir.clone().multiply(currentDistance)
       );
-      
+
       const hits = this.queryPoint(currentPos, layer);
       if (hits.length > 0) {
         return hits[0] || null;
@@ -639,7 +658,7 @@ export class CollisionManager {
       const currentPos = origin.add(
         normalizedDir.clone().multiply(currentDistance)
       );
-      
+
       const hits = this.queryPoint(currentPos, layer);
       for (const hit of hits) {
         if (!seenShapes.has(hit)) {
@@ -749,13 +768,13 @@ export class CollisionManager {
    */
   getCollisionPairsForShape(shape: CollisionShape): CollisionPair[] {
     const pairs: CollisionPair[] = [];
-    
+
     for (const pair of this.collisionPairs.values()) {
       if (pair.shapeA === shape || pair.shapeB === shape) {
         pairs.push(pair);
       }
     }
-    
+
     return pairs;
   }
 }
